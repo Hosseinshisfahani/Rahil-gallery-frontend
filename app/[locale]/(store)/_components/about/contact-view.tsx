@@ -7,10 +7,10 @@ import { AboutNextLink } from "./about-blocks";
 import { ContactForm } from "./contact-form";
 import { Container } from "../store-layout";
 
-/** Example pin on Naqsh-e Jahan Square, until the exact gallery door is supplied. */
+/** Gallery location supplied by the owner. */
 const mapEmbed =
-  "https://www.openstreetmap.org/export/embed.html?bbox=51.6728%2C32.6548%2C51.6822%2C32.6602&layer=mapnik&marker=32.6573%2C51.6779";
-const mapHref = "https://www.openstreetmap.org/?mlat=32.6573&mlon=51.6779#map=17/32.6573/51.6779";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.14429372605815!2d51.67828827997227!3d32.657089244818664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fbc35002465a739%3A0xc745608dbcde77ed!2z2q_Yp9mE2LHbjCDYs9mG2q8g2Ygg2KzZiNin2YfYsSDYsdin2K3bjNmEIFJBSElMIEdFTSBHQUxMRVJZIPCfko4!5e0!3m2!1sen!2s!4v1794478600351!5m2!1sen!2s";
+const mapHref = "https://www.google.com/maps?q=32.657089244818664,51.67828827997227";
 
 const photos = [
   { src: "/landing/rahil-gallery-front.jpg", altKey: "storefrontAlt" },
@@ -87,7 +87,9 @@ export function ContactView({
                     </li>
                   ))}
                 </ul>
-                <p className="about-contact-note">{contact.socialNote}</p>
+                {contact.socialNote ? (
+                  <p className="about-contact-note">{contact.socialNote}</p>
+                ) : null}
               </dd>
             </div>
           </dl>
@@ -97,13 +99,17 @@ export function ContactView({
 
       <Container className="about-contact-map">
         <h2 className="about-display">{contact.mapLabel}</h2>
-        <p>{contact.mapNote}</p>
+        {contact.mapNote ? <p>{contact.mapNote}</p> : null}
         <div className="about-contact-map-frame">
           <iframe
             title={contact.mapTitle}
             src={mapEmbed}
+            width={600}
+            height={450}
+            style={{ border: 0 }}
+            allowFullScreen
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
         <p>

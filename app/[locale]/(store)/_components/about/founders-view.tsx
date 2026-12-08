@@ -4,14 +4,26 @@ import type { StoreMessages } from "@/lib/i18n/store";
 import { localePath } from "@/lib/store-navigation";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { AboutInlineLink, AboutNextLink } from "./about-blocks";
+import { AboutNextLink } from "./about-blocks";
 import { Container } from "../store-layout";
 
 /** Portraits in the same order as the people copy. Circle hides the formal portrait’s white corners. */
 const portraits = [
-  { src: "/about/founder-gallery.jpg", shape: "circle" },
+  { src: "/about/IMG_20250828_125056_806.jpg", shape: "circle" },
   { src: "/about/founder-bazaar.jpg", shape: "portrait" },
 ] as const;
+
+function renderParagraph(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={index} className="font-semibold text-ink">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
 
 export function FoundersView({
   locale,
@@ -21,34 +33,24 @@ export function FoundersView({
   about: StoreMessages["about"];
 }) {
   const founders = about.pages.founders;
-  const { opening } = founders;
   const next = nextAboutSlug("founders");
+  const profiles = founders.people
+    .map((person, index) => ({
+      person,
+      portrait: portraits[index],
+      flip: index % 2 === 1,
+    }))
+    .reverse();
 
   return (
     <>
       <Container className="pt-14 md:pt-20">
-        <p className="about-kicker">{founders.title}</p>
-        <h1 className="about-display mt-4 max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)]">
-          {founders.headline}
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg">
-          {founders.subtitle}
-        </p>
-        <div className="mt-10 max-w-3xl space-y-6 text-base leading-relaxed text-ink-muted md:text-lg">
-          <p>
-            {opening.beforeFounder}<AboutInlineLink href={localePath(locale, "/about/history")}>{opening.founderName}</AboutInlineLink>{opening.afterFounder}
-          </p>
-          <p>
-            {opening.beforeValues}<AboutInlineLink href={localePath(locale, "/about/mission")}>{opening.valuesLink}</AboutInlineLink>{opening.afterValues}
-          </p>
-        </div>
+        <h1 className="about-kicker">{founders.title}</h1>
       </Container>
 
       <Container className="py-16 md:py-24">
         <ol className="flex flex-col gap-20 md:gap-28">
-          {founders.people.map((person, index) => {
-            const portrait = portraits[index];
-            const flip = index % 2 === 1;
+          {profiles.map(({ person, portrait, flip }) => {
             return (
               <li
                 key={person.name}
@@ -88,7 +90,7 @@ export function FoundersView({
                         key={paragraph}
                         className="text-base leading-relaxed text-ink-muted md:text-lg"
                       >
-                        {paragraph}
+                        {renderParagraph(paragraph)}
                       </p>
                     ))}
                   </div>

@@ -1,0 +1,18 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "purpose": "Remove added poster lettering and decorative overlays from the Top Clients photographs.",
+  "edits": [
+    {
+      "source": "public/rahil-top-clients/images/04-uk.webp",
+      "output": "public/rahil-top-clients/images/04-uk-clean.webp",
+      "prompt": "Use case: precise-object-edit. Input image 1 is the edit target, an existing documentary photograph for a gallery website. Remove ONLY the added poster graphics and typography: the ART / JEWELRY / CULTURE / PEOPLE / FRIENDSHIP column and slogan at upper left, the Art Connects People Across Nations quote at upper right, and the large bottom English/Persian Our Valued Clients from the UK title, gold rules, ornament and small graphic flag. Remove the dark graphic shading associated with these captions, reconstructing the underlying real clothing, chair and background naturally. Preserve the two women's exact identities, facial features, expressions, hairstyles, poses, hand positions, real clothes, the large physical Union Jack flag held by the woman on the right, the silver samovar, gallery artifacts, architecture, framing, photo dimensions and lighting. Do not beautify faces, change expressions, restyle, crop, or add content. This is text-overlay removal from the original photo, not a new photograph. Preserve real patterns/lettering on clothing or real objects. Return a single clean photorealistic photo with no added text, labels, graphic borders, or watermarks.",
+      "status": "completed"
+    },
+    {
+      "source": "public/rahil-top-clients/images/08-shirdel.webp",
+      "output": "public/rahil-top-clients/images/08-shirdel-clean.webp",
+      "prompt": "Edit the provided photo in place: remove the added poster text and graphics at upper-left, upper-right, and across the bottom third, including Persian captions, English slogans, gold ornaments, divider lines, illustrated mosque and their dark graphic overlay. Naturally reconstruct only the obscured clothes, cabinets and floor. Preserve both men's exact faces, identities, expressions, poses, clothing, and the rest of the real gallery scene. Keep the REAL blue Persian sign at top center (از آسمان طلا می‌بارد), real display cards and all genuine scene details. Preserve square framing and lighting. Do not crop, retouch faces, add people, or add any captions. Return the same photograph with only the graphic overlays removed.",
+      "status": "pending"
+    }
+  ]
+}

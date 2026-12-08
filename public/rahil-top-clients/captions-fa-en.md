@@ -261,8 +261,8 @@ FRIENDSHIP
 ## 08-shirdel
 
 شناسه: 08-shirdel
-فایل عکس: images/08-shirdel.webp
-فایل ورودی: ChatGPT Image Sep 22, 2026, 11_26_05 PM.png
+فایل عکس: images/Gemini_Generated_Image_nllmw2nllmw2nllm.jpg
+فایل ورودی: Gemini_Generated_Image_nllmw2nllmw2nllm.jpg
 
 متن فارسی زیر عکس:
 حضور آقای شیردل
@@ -617,20 +617,20 @@ NATIONS
 متن فارسی زیر عکس:
 افتخار همکاری با سفیر هند در ایران
 
-مایه افتخار و سعادت من است که فرصت همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران را داشتم، که از مشتریان ارزشمند ما بودند.
+گالری راحیل افتخار همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران و از مشتریان ارزشمند این مجموعه، را داشته است.
 
-طراحی و ساخت جواهرات سفارشی برای چنین شخصیت برجسته‌ای نه تنها یک افتخار حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده قدرت هنر، صنعت، دست‌ساز و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.
+طراحی و ساخت جواهرات سفارشی برای ایشان، برای گالری راحیل نه‌تنها افتخاری حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده نقش هنر، مهارت دست و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.
 
-از اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه سپاسگزارم.
+گالری راحیل از اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه قدردانی می‌کند.
 
 English caption:
 Honored to Work with the Ambassador of India to Iran
 
-I am truly honored to have had the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran, who was among our valued clients.
+Rahil Gallery was honored to have the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran and one of the gallery’s valued clients.
 
-Designing and crafting bespoke jewelry for such a distinguished diplomat was not only a professional privilege, but also a memorable cultural experience. This collaboration reflects the power of art, craftsmanship, and shared values in building stronger connections between nations.
+For Rahil Gallery, designing and crafting bespoke jewelry for him was both a professional privilege and a memorable cultural experience. This collaboration reflects the role of art, craftsmanship, and shared values in building stronger connections between nations.
 
-Grateful for the trust, meaningful conversations, and the lasting friendship.
+Rahil Gallery sincerely appreciates his trust, meaningful conversations, and lasting friendship.
 
 امضای روی پوستر:
 محمد مهدی فرحناکیان
@@ -671,7 +671,7 @@ STRONGER NATIONS
 هنر، پلی میان ملت‌ها
 
 یادداشت استخراج:
-عبارت نامأنوس «هنر، صنعت، دست‌ساز» مطابق متن روی تصویر منتقل شده است.
+متن معرفی از زبان گالری راحیل بازنویسی شده است.
 
 
 ---

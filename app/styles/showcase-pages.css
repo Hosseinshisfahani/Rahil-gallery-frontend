@@ -28,6 +28,13 @@
   text-transform: uppercase;
 }
 
+.showcase-inset-zoom-out {
+  mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
 .showcase-num {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-weight: 400;
@@ -72,6 +79,27 @@ html[lang="fa"] .showcase-index {
 }
 
 @media (min-width: 64rem) {
+  .showcase-page .showcase-hero-layout {
+    --hero-container-gutter: 2rem;
+    /* Match the text column to the navy panel and the centered container's offset. */
+    grid-template-columns:
+      minmax(0, calc(42vw - max(0px, (100vw - var(--container-max)) / 2) - var(--hero-container-gutter)))
+      minmax(0, 1fr);
+  }
+
+  html[lang="en"] [data-surface="store"] .showcase-page .showcase-hero-title {
+    font-size: clamp(2.75rem, 4.3vw, 4.75rem);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 90rem) {
+  .showcase-page .showcase-hero-layout {
+    --hero-container-gutter: 5rem;
+  }
+}
+
+@media (min-width: 64rem) {
   html[lang="fa"] [data-surface="store"] .showcase-page .showcase-hero-title {
     max-width: 100%;
     font-size: clamp(2.75rem, 4.75vw, 4.75rem);
@@ -91,4 +119,321 @@ html[lang="fa"] .showcase-page p,
 html[lang="fa"] .showcase-page li,
 html[lang="fa"] .showcase-page a {
   font-synthesis: none;
+}
+
+/* A quiet, warm display case for the three collection families. */
+.category-gallery {
+  padding-block: clamp(4rem, 7vw, 7rem);
+  border-block: 1px solid #e9e3d9;
+  background: #f7f5f0;
+}
+
+.category-gallery-heading {
+  max-width: 64rem;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.category-gallery-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #917344;
+}
+
+.category-gallery-eyebrow::before,
+.category-gallery-eyebrow::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: #cdbb9e;
+}
+
+[data-surface="store"] .showcase-page .category-gallery-title {
+  margin-top: 1.25rem;
+  font-size: clamp(2rem, 3.4vw, 3.75rem);
+  text-wrap: balance;
+}
+
+.category-gallery-intro {
+  max-width: 38rem;
+  margin: 1.25rem auto 0;
+  color: #706e74;
+  font-size: 0.9375rem;
+  line-height: 2;
+  text-wrap: pretty;
+}
+
+.category-gallery-grid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.category-gallery-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.625rem;
+  border: 1px solid #e5dfd5;
+  background: #fff;
+}
+
+.category-gallery-media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 6 / 5;
+  background: #f4f1eb;
+}
+
+.category-gallery-media::after {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgb(168 137 92 / 20%);
+  pointer-events: none;
+}
+
+.category-gallery-image {
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transform: scale(var(--gallery-image-scale, 1));
+}
+
+.category-gallery-card:first-child .category-gallery-media {
+  background: #f2efe8;
+}
+
+.category-gallery-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem 0.75rem;
+}
+
+[data-surface="store"] .showcase-page .category-gallery-card-title {
+  font-size: clamp(1.35rem, 1.65vw, 1.8rem);
+  line-height: 1.6;
+}
+
+.category-gallery-description {
+  margin-top: 0.875rem;
+  color: #706e74;
+  font-size: 0.9375rem;
+  line-height: 1.95;
+}
+
+.category-gallery-details {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eee9e0;
+  list-style: none;
+}
+
+.category-gallery-detail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  color: #514f56;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 3;
+}
+
+.category-gallery-detail::before {
+  content: "";
+  flex: 0 0 0.25rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  align-self: center;
+  background: #a8895c;
+  transform: rotate(45deg);
+}
+
+.category-gallery-card:first-child .category-gallery-detail {
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 3;
+}
+
+.category-gallery-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-block: 1.125rem 0.5rem;
+  border-top: 1px solid #e9e2d6;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.category-gallery-link svg {
+  flex-shrink: 0;
+  color: #a8895c;
+}
+
+.category-gallery-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (min-width: 64rem) {
+  .category-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    max-width: none;
+  }
+
+  .category-gallery-card-title {
+    min-height: 3.2em;
+  }
+
+  .category-gallery-description {
+    min-height: 5.85em;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-gallery-image {
+    transition: transform 650ms ease;
+  }
+
+  .category-gallery-card:hover .category-gallery-image {
+    transform: scale(calc(var(--gallery-image-scale, 1) + 0.035));
+  }
+
+  .category-gallery-link svg {
+    transition: transform 200ms ease;
+  }
+
+  .category-gallery-link:hover svg {
+    transform: translateY(-3px);
+  }
+}
+
+/* The closing sequence belongs only to the product categories route. */
+.categories-page {
+  --categories-cream: #f7f5f0;
+  --categories-divider: #e5dfd5;
+}
+
+.categories-page .category-jewelry {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+  background: var(--primary);
+  color: #fff;
+}
+
+.categories-page .category-jewelry-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.categories-page .category-jewelry-label {
+  color: #d4c4a8;
+}
+
+[data-surface="store"] .categories-page .category-jewelry-title {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  color: #fff;
+}
+
+.categories-page .category-jewelry-intro {
+  max-width: 25rem;
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 75%);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.categories-page .category-jewelry-list {
+  display: grid;
+  column-gap: 2rem;
+  list-style: none;
+}
+
+.categories-page .category-jewelry-item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 90%);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.categories-page .category-jewelry-number {
+  color: #d4c4a8;
+  font-size: 0.75rem;
+}
+
+.categories-page .category-contact {
+  padding-block: clamp(3rem, 4vw, 4rem);
+  background: var(--categories-cream);
+}
+
+.categories-page .category-contact > .container-page {
+  align-items: center;
+  gap: 2rem;
+  padding-block: 0;
+}
+
+.categories-page .category-contact .showcase-label {
+  color: #917344;
+}
+
+[data-surface="store"] .categories-page .category-contact h2 {
+  margin-top: 0.875rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  color: var(--primary);
+}
+
+.categories-page .category-contact h2 + p {
+  max-width: 38rem;
+  margin-top: 1rem;
+  color: #706e74;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.categories-page .category-contact a {
+  min-height: 3.25rem;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.9375rem;
+}
+
+.categories-page .category-contact a:focus-visible {
+  outline: 2px solid #a8895c;
+  outline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .categories-page .category-jewelry-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .categories-page .category-jewelry-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+  }
 }

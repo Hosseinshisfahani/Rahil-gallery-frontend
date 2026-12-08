@@ -10,7 +10,7 @@ import { Container, SiteFooter } from "./store-layout";
 type ShowcaseCopy = ReturnType<typeof getShowcaseCopy>;
 
 function formatIndex(index: number, locale: Locale) {
-  const value = String(index + 1).padStart(2, "0");
+  const value = String(index + 1);
   if (locale !== "fa") return value;
   return value.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 }
@@ -19,13 +19,15 @@ function EditorialHeading({
   label,
   title,
   light = false,
+  className,
 }: {
   label: string;
   title: string;
   light?: boolean;
+  className?: string;
 }) {
   return (
-    <div className="max-w-3xl">
+    <div className={cn("max-w-3xl", className)}>
       <p
         className={cn(
           "showcase-label",
@@ -52,12 +54,14 @@ function PageHero({
   intro,
   indexLabel,
   images,
+  reframeImages = false,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   indexLabel: string;
   images: readonly [string, string];
+  reframeImages?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-border bg-[#f4f1eb]">
@@ -65,8 +69,8 @@ function PageHero({
         aria-hidden="true"
         className="absolute inset-y-0 start-0 hidden w-[42%] bg-primary lg:block"
       />
-      <Container className="relative grid min-h-[calc(100svh-var(--header-height)-var(--header-nav-height))] items-center gap-12 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="showcase-on-navy relative z-10 min-w-0 lg:pe-8 xl:pe-12">
+      <Container className="showcase-hero-layout relative grid min-h-[calc(100svh-var(--header-height)-var(--header-nav-height))] items-center gap-12 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="showcase-hero-copy showcase-on-navy relative z-10 min-w-0 lg:pe-8 xl:pe-12">
           <p className="showcase-label text-accent lg:text-[#d4c4a8]">{eyebrow}</p>
           <h1 className="showcase-display showcase-hero-title mt-6 max-w-full text-[clamp(2.75rem,6vw,5.5rem)] text-primary">
             {title}
@@ -76,7 +80,7 @@ function PageHero({
           </p>
           <a
             href="#overview"
-            className="showcase-index mt-10 inline-flex items-center gap-3 text-primary lg:text-white"
+            className="showcase-index mt-35 inline-flex items-center gap-3 text-primary lg:text-white"
           >
             {indexLabel}
             <ArrowDown aria-hidden="true" size={15} strokeWidth={1.5} />
@@ -91,22 +95,35 @@ function PageHero({
               fill
               priority
               sizes="(max-width: 1024px) 85vw, 45vw"
-              className="object-cover"
+              className={cn(
+                "object-cover",
+                reframeImages && "origin-[90%_70%] scale-125 object-[50%_70%]",
+              )}
             />
           </div>
           <div className="absolute bottom-0 start-0 aspect-[4/5] w-[42%] border-[10px] border-[#f4f1eb] bg-white md:border-[14px]">
+            {reframeImages ? (
+              <div className="absolute inset-0 overflow-hidden bg-[#eee5d5]" aria-hidden="true">
+                <Image
+                  src={images[1]}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 35vw, 18vw"
+                  className="origin-top-left scale-[4] object-cover blur-2xl"
+                />
+              </div>
+            ) : null}
             <Image
               src={images[1]}
               alt=""
               fill
               sizes="(max-width: 1024px) 35vw, 18vw"
-              className="object-cover"
+              className={cn(
+                "object-cover",
+                reframeImages && "showcase-inset-zoom-out scale-80",
+              )}
             />
           </div>
-          <span
-            aria-hidden="true"
-            className="absolute -end-3 top-1/2 h-px w-14 bg-accent md:-end-8 md:w-24"
-          />
         </div>
       </Container>
     </section>
@@ -119,29 +136,35 @@ function ContactPanel({
   title,
   body,
   label,
+  href = "/about/contact",
+  className,
 }: {
   locale: Locale;
   eyebrow: string;
   title: string;
   body: string;
   label: string;
+  href?: string;
+  className?: string;
 }) {
   const Arrow = locale === "fa" ? ArrowUpLeft : ArrowUpRight;
 
   return (
-    <section className="bg-[#d4c4a8]">
+    <section className={cn("bg-[#d4c4a8]", className)}>
       <Container className="grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="max-w-4xl">
           <p className="showcase-label text-primary">{eyebrow}</p>
           <h2 className="showcase-display mt-5 text-[clamp(2.4rem,5vw,4.5rem)] text-primary">
             {title}
           </h2>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-primary/75 md:text-lg">
-            {body}
-          </p>
+          {body ? (
+            <p className="mt-7 max-w-2xl text-base leading-8 text-primary/75 md:text-lg">
+              {body}
+            </p>
+          ) : null}
         </div>
         <Link
-          href={localePath(locale, "/about/contact")}
+          href={localePath(locale, href)}
           className="group inline-flex w-fit items-center gap-5 border-b border-primary pb-3 text-sm font-medium text-primary"
         >
           {label}
@@ -165,7 +188,7 @@ export function CategoriesPage({
   copy: ShowcaseCopy["categories"];
 }) {
   return (
-    <div className="showcase-page">
+    <div className="showcase-page categories-page">
       <main>
         <PageHero
           eyebrow={copy.eyebrow}
@@ -173,58 +196,69 @@ export function CategoriesPage({
           intro={copy.intro}
           indexLabel={copy.indexLabel}
           images={[
-            "/landing/Engraved silver turquoise ring on white.png",
-            "/landing/rahil-pearl-pendant.webp",
+            "/landing/rahil-ring-hero.webp",
+            "/landing/rahil-topaz-cream.webp",
           ]}
+          reframeImages
         />
 
-        <section id="overview" className="scroll-mt-32 py-20 md:py-32">
+        <section id="overview" aria-labelledby="category-gallery-title" className="category-gallery scroll-mt-32">
           <Container>
-            <EditorialHeading label={copy.groupsLabel} title={copy.groupsTitle} />
-            <div className="mt-14 grid gap-px bg-border lg:grid-cols-3">
-              {copy.groups.map((group, index) => (
+            <header className="category-gallery-heading">
+              <p className="showcase-label category-gallery-eyebrow">{copy.groupsLabel}</p>
+              <h2 id="category-gallery-title" className="showcase-display category-gallery-title">
+                {copy.groupsTitle}
+              </h2>
+              <p className="category-gallery-intro">{copy.groupsIntro}</p>
+            </header>
+            <div className="category-gallery-grid">
+              {copy.groups.map((group) => (
                 <article
                   key={group.title}
-                  className="group flex min-h-full flex-col bg-canvas"
+                  className="category-gallery-card"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-elevated">
+                  <div className="category-gallery-media">
                     {group.image ? (
                       <Image
                         src={group.image}
                         alt=""
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                        className="category-gallery-image"
                       />
                     ) : null}
-                    <span className="showcase-num absolute start-5 top-5 grid size-10 place-items-center rounded-full bg-white/90 text-sm text-primary backdrop-blur-sm">
-                      {formatIndex(index, locale)}
-                    </span>
                   </div>
-                  <div className="flex flex-1 flex-col px-6 py-8 md:px-8 md:py-10">
-                    <h3 className="showcase-display text-[clamp(1.7rem,2vw,2.15rem)] text-primary">
+                  <div className="category-gallery-content">
+                    <h3 className="showcase-display category-gallery-card-title">
                       {group.title}
                     </h3>
-                    <p className="mt-4 leading-7 text-ink-muted">
+                    <p className="category-gallery-description">
                       {group.description}
                     </p>
                     {group.items?.length ? (
-                      <ul className="mt-8 divide-y divide-border border-t border-border">
+                      <ul className="category-gallery-details">
                         {group.items.map((item) => (
                           <li
                             key={item}
-                            className="flex items-center gap-3 py-3 text-sm text-ink"
+                            className="category-gallery-detail"
                           >
-                            <span className="size-1 rounded-full bg-accent" />
                             {item}
                           </li>
                         ))}
                       </ul>
-                    ) : (
-                      <div className="mt-auto pt-10">
-                        <span className="block h-px w-12 bg-accent" />
-                      </div>
-                    )}
+                    ) : null}
+                    <Link
+                      href={localePath(locale, "/about/contact")}
+                      className="category-gallery-link"
+                      aria-label={`${copy.groupCta} — ${group.title}`}
+                    >
+                      <span>{copy.groupCta}</span>
+                      {locale === "fa" ? (
+                        <ArrowUpLeft aria-hidden="true" size={18} strokeWidth={1.4} />
+                      ) : (
+                        <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.4} />
+                      )}
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -232,47 +266,47 @@ export function CategoriesPage({
           </Container>
         </section>
 
-        <section className="overflow-hidden bg-primary py-20 md:py-32">
-          <Container>
-            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-              <div>
-                <EditorialHeading
-                  label={copy.jewelryLabel}
-                  title={copy.jewelryTitle}
-                  light
-                />
-                <p className="mt-7 max-w-md leading-8 text-white/65">
-                  {copy.jewelryIntro}
-                </p>
-              </div>
-              <ol className="grid gap-x-10 md:grid-cols-2">
-                {copy.jewelryTypes.map((type, index) => (
-                  <li
-                    key={type}
-                    className="grid grid-cols-[2.5rem_1fr] items-center gap-3 border-b border-white/15 py-5"
-                  >
-                    <span className="showcase-num text-sm text-[#d4c4a8]">
-                      {formatIndex(index, locale)}
-                    </span>
-                    <span className="text-sm leading-6 text-white md:text-base">
-                      {type}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+        <section className="category-jewelry" aria-labelledby="category-jewelry-title">
+          <Container className="category-jewelry-layout">
+            <header>
+              <p className="showcase-label category-jewelry-label">{copy.jewelryLabel}</p>
+              <h2 id="category-jewelry-title" className="showcase-display showcase-on-dark category-jewelry-title">
+                {copy.jewelryTitle}
+              </h2>
+              <p className="category-jewelry-intro">
+                {copy.jewelryIntro}
+              </p>
+            </header>
+            <ol className="category-jewelry-list">
+              {copy.jewelryTypes.map((type, index) => (
+                <li key={type} className="category-jewelry-item">
+                  <span className="showcase-num category-jewelry-number" aria-hidden="true">
+                    {formatIndex(index, locale)}
+                  </span>
+                  <span>{type}</span>
+                </li>
+              ))}
+            </ol>
           </Container>
         </section>
 
         <ContactPanel
+          className="category-contact"
           locale={locale}
+          href="/shop"
           eyebrow={copy.ctaEyebrow}
           title={copy.ctaTitle}
           body={copy.ctaBody}
           label={copy.ctaLabel}
         />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter
+        locale={locale}
+        hideIntro
+        brandName={locale === "fa" ? "گالری راحیل" : "Rahil Gallery"}
+        className="categories-footer"
+        classNames={{ inner: "categories-footer-inner", brand: "categories-footer-brand" }}
+      />
     </div>
   );
 }
@@ -303,6 +337,7 @@ export function ServicesPage({
             <EditorialHeading
               label={copy.servicesLabel}
               title={copy.servicesTitle}
+              className="mx-auto text-center"
             />
             <div className="mt-16 border-t border-border">
               {copy.items.map((service, index) => (
@@ -344,7 +379,7 @@ export function ServicesPage({
               label={copy.processLabel}
               title={copy.processTitle}
             />
-            <ol className="mt-14 grid gap-px bg-border md:grid-cols-3">
+            <ol className="mt-14 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
               {copy.process.map((step, index) => (
                 <li key={step.title} className="bg-[#f4f1eb] p-8 md:p-10">
                   <span className="showcase-num text-5xl text-accent">
@@ -368,7 +403,7 @@ export function ServicesPage({
           label={copy.ctaLabel}
         />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} hideIntro />
     </div>
   );
 }

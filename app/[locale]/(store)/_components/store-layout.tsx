@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUp, ArrowUpRight, Gem, MapPin, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import type { ClassNames, Locale } from "@/lib/types";
+import { contactPageEn } from "@/lib/i18n/store/messages/contact-en";
+import { contactPageFa } from "@/lib/i18n/store/messages/contact-fa";
 
 // --- Container ---
 
@@ -433,6 +436,7 @@ export function SiteHeader({
 
 export interface SiteFooterProps {
   locale?: Locale;
+  hideIntro?: boolean;
   className?: string;
   brandName?: string;
   tagline?: string;
@@ -449,23 +453,23 @@ function FooterColumn({
   locale: Locale;
 }) {
   return (
-    <div>
-      <h3 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-ink-subtle">
+    <nav className="footer-column" aria-label={title}>
+      <h3 className="footer-heading">
         {title}
       </h3>
-      <ul className="flex flex-col gap-3">
+      <ul className="footer-links">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={localePath(locale, link.href)}
-              className="text-sm text-ink-muted transition-colors hover:text-ink"
+              className="footer-link"
             >
               {getLocalizedLabel(link, locale)}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -476,39 +480,69 @@ const defaultTaglines: Record<Locale, string> = {
 
 const columnTitles: Record<Locale, { shop: string; brand: string; help: string }> = {
   en: { shop: "Shop", brand: "Brand", help: "Help" },
-  fa: { shop: "فروشگاه", brand: "برند", help: "راهنما" },
+  fa: { shop: "گنجینه راحیل", brand: "دنیای راحیل", help: "راهنمای همراهی" },
 };
 
 export function SiteFooter({
   locale = "en",
+  hideIntro = false,
   className,
-  brandName = "Rahil Gallery",
+  brandName,
   tagline,
   classNames,
 }: SiteFooterProps) {
   const isFa = locale === "fa";
   const columns = columnTitles[locale];
+  const displayBrandName = brandName ?? (isFa ? "گالری راحیل" : "Rahil Gallery");
+  const contact = isFa ? contactPageFa : contactPageEn;
 
   return (
     <footer
       className={cn(
-        "border-t border-border bg-surface",
+        "site-footer",
         className,
         classNames?.root,
       )}
     >
-      <Container className={cn("py-16 md:py-20", classNames?.inner)}>
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div className={cn("lg:col-span-1", classNames?.brand)}>
+      <Container className={cn("footer-inner", classNames?.inner)}>
+        {!hideIntro ? (
+          <div className="footer-intro">
+            <div>
+              <span className="footer-eyebrow">
+                {isFa ? "میراث اصیل، هنر ماندگار" : "A living heritage. An enduring craft."}
+              </span>
+              <h2 className="footer-statement">
+                {isFa ? "هر انسان، یک گوهر" : "Every person, a gem."}
+              </h2>
+            </div>
+            <Link href={localePath(locale, "/about/contact")} className="footer-contact-cta">
+              {isFa ? "گفت‌وگو با گالری" : "Start a conversation"}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+        ) : null}
+        <div className="footer-grid">
+          <div className={cn("footer-brand", classNames?.brand)}>
             <Link
               href={localePath(locale)}
-              className="ds-wordmark font-display text-xl"
+              className="footer-wordmark"
             >
-              {brandName}
+              <Gem aria-hidden="true" />
+              {displayBrandName}
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
+            <p className="footer-tagline">
               {tagline ?? defaultTaglines[locale]}
             </p>
+            <address className="footer-address">
+              <Link href={localePath(locale, "/about/contact")} className="footer-contact-link">
+                <MapPin aria-hidden="true" />
+                <span>{contact.address}</span>
+              </Link>
+              <a href={contact.phoneHref} className="footer-contact-link">
+                <Phone aria-hidden="true" />
+                <bdi dir="ltr">{contact.phone}</bdi>
+              </a>
+            </address>
           </div>
           <FooterColumn
             title={columns.shop}
@@ -526,17 +560,27 @@ export function SiteFooter({
             locale={locale}
           />
         </div>
-        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-subtle">
-            © {new Date().getFullYear()} {brandName}.{" "}
+        <div className="footer-bottom">
+          <p className="footer-copyright">
+            © {new Date().getFullYear()} {displayBrandName}.{" "}
             {isFa ? "تمامی حقوق محفوظ است." : "All rights reserved."}
           </p>
-          <Link
-            href={localePath(locale, "/terms")}
-            className="text-xs text-ink-subtle hover:text-ink"
-          >
-            {isFa ? "شرایط استفاده" : "Terms of use"}
-          </Link>
+          <div className="footer-utilities">
+            <Link href={localePath(locale, "/terms")} className="footer-legal-link">
+              {isFa ? "شرایط استفاده" : "Terms of use"}
+            </Link>
+            <button
+              type="button"
+              className="footer-back-top"
+              onClick={() => window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+              })}
+            >
+              {isFa ? "بازگشت به بالا" : "Back to top"}
+              <ArrowUp aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </Container>
     </footer>
@@ -570,10 +614,7 @@ export function StoreChrome({
       <div className="landing flex min-h-full flex-1 flex-col">
         <SiteHeader locale={locale} brandHref={home} overlay />
         {children}
-        <SiteFooter
-          locale={locale}
-          className="border-[var(--landing-border)] bg-[var(--landing-surface)]"
-        />
+        <SiteFooter locale={locale} />
       </div>
     );
   }

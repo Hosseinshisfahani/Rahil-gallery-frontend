@@ -7,19 +7,6 @@ export const foundersPageEn = {
   metaDescription:
     "The two founders of Rahil Gallery, continuing the family path from the goldsmiths’ bazaar of Isfahan to Naqsh-e Jahan.",
   title: "Founders",
-  headline: "Two outlooks, one heritage",
-  subtitle: "The path from Isfahan’s goldsmiths’ bazaar to Rahil Gallery.",
-  opening: {
-    beforeFounder:
-      "Two founders carry Rahil Gallery today. They continue a path that began about seven decades ago with ",
-    founderName: "Mirza Reza Farahnakian",
-    afterFounder:
-      " and his brothers in the goldsmiths’ bazaar of Isfahan, and that became a gallery in Naqsh-e Jahan in 1392 (2013).",
-    beforeValues:
-      "One carries the gallery and its conversation with the world. The other carries the gem, the atelier, and the bazaar. Both stand on one belief: ",
-    valuesLink: "every person is a gem",
-    afterValues: ".",
-  },
   people: [
     {
       name: "Founder I",

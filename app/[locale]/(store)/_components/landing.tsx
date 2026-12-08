@@ -6,11 +6,7 @@ import type { StoreMessages } from "@/lib/i18n/store";
 import { localePath } from "@/lib/store-navigation";
 import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import {
-  ProductCard,
-  ProductGrid,
-  type AvailabilityStatus,
-} from "./catalog";
+import type { AvailabilityStatus } from "./catalog";
 import { Container } from "./store-layout";
 
 type LandingCopy = StoreMessages["landing"];
@@ -19,7 +15,7 @@ type LandingCopy = StoreMessages["landing"];
 const landingCollections = [
   {
     slug: "josephine",
-    title: "افسون گر",
+    titleKey: "josephine",
     subtitleKey: "josephine",
     path: "/shop",
     imageUrl: "/landing/layer1.jpg",
@@ -27,7 +23,7 @@ const landingCollections = [
   },
   {
     slug: "bee-de-chaumet",
-    title: "چشم نواز",
+    titleKey: "beeDeChaumet",
     subtitleKey: "beeDeChaumet",
     path: "/shop",
     imageUrl: "/landing/rahil-pearl-pendant.webp",
@@ -35,7 +31,7 @@ const landingCollections = [
   },
   {
     slug: "liens",
-    title: "درفضایی ماندگار",
+    titleKey: "liens",
     subtitleKey: "liens",
     path: "/shop",
     imageUrl: "/landing/internal-collection.png",
@@ -48,34 +44,30 @@ const landingProducts: readonly {
   titleKey: keyof LandingCopy["arrivals"]["products"];
   imageUrl: string;
   availability: AvailabilityStatus;
-  rating?: number;
-  reviewCount?: number;
 }[] = [
   {
     path: "/shop/josephine-aigrette",
     titleKey: "silverTurquoiseRing",
-    imageUrl: "/landing/silver-turquoise-ring.webp",
+    imageUrl: "/landing/Gemini_Generated_Image_tkjtt2tkjtt2tkjt.jpeg",
     availability: "made_to_order",
   },
   {
     path: "/shop/josephine-eclat-floral",
     titleKey: "turquoiseGoldPendant",
-    imageUrl: "/landing/turquoise-gold-pendant.webp",
+    imageUrl: "/landing/Gemini_Generated_Image_odt0i4odt0i4odt0.jpg",
     availability: "in_stock",
-    reviewCount: 12,
   },
   {
     path: "/shop/josephine-amour",
     titleKey: "goldBlueStoneRing",
-    imageUrl: "/landing/gold-blue-stone-ring.webp",
+    imageUrl: "/landing/Gemini_Generated_Image_a2aofya2aofya2ao.jpg",
     availability: "in_stock",
   },
   {
     path: "/shop/bee-de-chaumet",
     titleKey: "turquoisePearlEarrings",
-    imageUrl: "/landing/turquoise-pearl-earrings-v2.webp",
+    imageUrl: "/landing/Gemini_Generated_Image_9y9muq9y9muq9y9m.jpg",
     availability: "made_to_order",
-    reviewCount: 4,
   },
 ] as const;
 
@@ -93,7 +85,7 @@ const landingJournalPosts = [
   {
     path: "/journal/atelier-notes",
     postKey: "atelierNotes",
-    imageUrl: "/landing/journal-blue-pendant.webp",
+    imageUrl: "/landing/IMG_20220320_200053_830.jpg",
   },
 ] as const;
 
@@ -195,15 +187,15 @@ function LandingHero({
           <p className="landing-stagger-3 max-w-md text-lg! leading-relaxed text-[var(--landing-muted)] md:text-xl!">
             {copy.body}
           </p>
-          <div className="landing-stagger-3 flex flex-wrap gap-4 mt-12">
+          <div className="landing-stagger-3 flex flex-wrap gap-4 mt-20">
             <Link href={localePath(locale, "/shop")} className="landing-pill landing-pill-primary">
               {copy.exploreShop}
             </Link>
-            <Link href={localePath(locale, "/custom")} className="landing-pill landing-pill-outline">
-              {copy.designYours}
+            <Link href={localePath(locale, "/categories")} className="landing-pill landing-pill-outline">
+              {copy.categories}
             </Link>
           </div>
-          <p className="landing-mono landing-stagger-3 text-[var(--landing-muted)] justify-center!">
+          <p className="landing-mono landing-stagger-3 text-[var(--landing-muted)] -translate-x-22!">
             {copy.footnote}
           </p>
         </div>
@@ -237,7 +229,7 @@ function LandingMarquee({ items }: { items: LandingCopy["marquee"] }) {
         {loop.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="landing-mono flex shrink-0 items-center gap-8 px-8 text-white"
+            className="landing-mono flex shrink-0 items-center gap-14 px-4 text-white"
           >
             {item}
             <span className="text-[var(--landing-gold)]">✦</span>
@@ -278,6 +270,7 @@ function LandingCollections({
         <div className="grid gap-4 md:grid-cols-2 md:grid-rows-2 md:gap-5">
           <CollectionCard
             collection={featured}
+            title={copy.titles[featured.titleKey]}
             subtitle={copy.subtitles[featured.subtitleKey]}
             locale={locale}
             className="md:row-span-2 md:min-h-[520px]"
@@ -286,6 +279,7 @@ function LandingCollections({
             <CollectionCard
               key={collection.slug}
               collection={collection}
+              title={copy.titles[collection.titleKey]}
               subtitle={copy.subtitles[collection.subtitleKey]}
               locale={locale}
               className="md:min-h-[250px]"
@@ -299,11 +293,13 @@ function LandingCollections({
 
 function CollectionCard({
   collection,
+  title,
   subtitle,
   locale,
   className,
 }: {
   collection: (typeof landingCollections)[number];
+  title: string;
   subtitle: string;
   locale: Locale;
   className?: string;
@@ -318,18 +314,25 @@ function CollectionCard({
     >
       <LandingImage
         src={collection.imageUrl}
-        alt={collection.title}
+        alt={title}
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
         className="object-cover transition-opacity duration-500 group-hover:opacity-90"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[var(--landing-ink)]/50 via-[var(--landing-ink)]/0 to-transparent" />
-      <div className="relative mt-auto flex w-full flex-col gap-1 p-6 md:p-8">
+      <div
+        className={cn(
+          "flex flex-col gap-1 p-6 md:p-8",
+          collection.slug === "bee-de-chaumet"
+            ? "absolute top-0 right-0 z-10 w-fit max-w-[70%] text-right"
+            : "relative mt-auto w-full",
+        )}
+      >
         <span className="landing-mono text-[var(--landing-gold)]">
           {subtitle}
         </span>
         <h3 className="landing-display text-3xl text-white! md:text-4xl">
-          {collection.title}
+          {title}
         </h3>
       </div>
     </Link>
@@ -344,43 +347,64 @@ function LandingNewArrivals({
   copy: LandingCopy["arrivals"];
 }) {
   return (
-    <section className="border-t border-[var(--landing-border)] bg-[var(--landing-surface)] py-20 md:py-28">
+    <section className="landing-arrivals" aria-labelledby="arrivals-title">
       <Container>
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="landing-mono landing-text-primary">
-              {copy.eyebrow}
-            </span>
-            <h2 className="landing-display mt-2 text-[clamp(2rem,5vw,3.25rem)]">
-              {copy.title}
-            </h2>
-          </div>
+        <div className="arrivals-heading">
+          <h2 id="arrivals-title" className="landing-display">
+            {copy.title}
+          </h2>
           <Link
             href={localePath(locale, "/shop")}
-            className="landing-pill landing-pill-outline w-fit"
+            className="arrivals-view-all"
           >
             {copy.shopAll}
           </Link>
         </div>
 
-        <ProductGrid columns="default">
-          {landingProducts.map((product, i) => (
-            <ProductCard
-              key={product.path}
-              href={localePath(locale, product.path)}
-              title={copy.products[product.titleKey]}
-              imageUrl={product.imageUrl}
-              availability={product.availability}
-              rating={product.rating}
-              reviewCount={product.reviewCount}
-              locale={locale}
-              priority={i < 2}
-              classNames={{
-                media: "landing-card overflow-hidden rounded-[var(--landing-radius)]",
-              }}
-            />
+        <div className="arrivals-grid">
+          {landingProducts.map((product) => (
+            <article key={product.path}>
+              <Link
+                href={localePath(locale, product.path)}
+                className="arrival-card"
+                data-product={product.titleKey}
+              >
+                <div className="arrival-media">
+                  <div className="arrival-image">
+                    <LandingImage
+                      src={product.imageUrl}
+                      alt={copy.products[product.titleKey]}
+                      fill
+                      sizes="(max-width: 639px) 46vw, (max-width: 1023px) 44vw, 23vw"
+                      className={
+                        product.titleKey === "silverTurquoiseRing"
+                          ? "object-cover"
+                          : "object-contain"
+                      }
+                    />
+                  </div>
+                  <span className="arrival-preview" aria-hidden="true">
+                    {copy.viewPiece}
+                  </span>
+                </div>
+                <div className="arrival-details">
+                  <span
+                    className="arrival-status"
+                    data-status={product.availability}
+                  >
+                    {copy.availability[product.availability]}
+                  </span>
+                  <h3 className="arrival-title">
+                    {copy.products[product.titleKey]}
+                  </h3>
+                  <span className="arrival-materials">
+                    {copy.materials[product.titleKey]}
+                  </span>
+                </div>
+              </Link>
+            </article>
           ))}
-        </ProductGrid>
+        </div>
       </Container>
     </section>
   );
@@ -463,21 +487,34 @@ function LandingJournal({
                     alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={cn(
+                      "object-cover transition-transform duration-500 group-hover:scale-105",
+                      post.postKey === "atelierNotes" && "brightness-[1] contrast-[1.08]",
+                    )}
                   />
+                  {post.postKey === "atelierNotes" ? (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-black/5"
+                    />
+                  ) : null}
                 </Link>
-                <div className="flex flex-col gap-2">
-                  <span className="landing-mono text-[var(--landing-muted)]">
-                    {entry.date}
-                  </span>
-                  <Link href={href}>
-                    <h3 className="landing-display journal-card-title text-xl transition-colors group-hover:text-[var(--landing-primary)]">
+                <div className="journal-card-details">
+                  {entry.date ? (
+                    <span className="landing-mono text-[var(--landing-muted)]">
+                      {entry.date}
+                    </span>
+                  ) : null}
+                  <Link href={href} className="journal-card-heading">
+                    <h3 className="journal-card-title">
                       {entry.title}
                     </h3>
                   </Link>
-                  <p className="text-sm leading-relaxed text-[var(--landing-muted)]">
-                    {entry.excerpt}
-                  </p>
+                  {entry.excerpt ? (
+                    <p className="text-sm leading-relaxed text-[var(--landing-muted)]">
+                      {entry.excerpt}
+                    </p>
+                  ) : null}
                 </div>
               </article>
             );

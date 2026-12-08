@@ -22,7 +22,6 @@ export const primaryNavItems: NavItem[] = [
     labelFa: "دسته‌بندی محصولات",
   },
   { href: "/services", labelEn: "Services", labelFa: "خدمات" },
-  { href: "/collections", labelEn: "Collections", labelFa: "کلکسیون‌ها" },
   {
     href: "/about",
     labelEn: "About Us",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { clientCaption, clientSignature, topClients } from "@/lib/about/clients";
+import { clientCaption, topClients } from "@/lib/about/clients";
 import { aboutPath, nextAboutSlug } from "@/lib/about/pages";
 import type { StoreMessages } from "@/lib/i18n/store";
 import { localePath } from "@/lib/store-navigation";
@@ -55,10 +55,15 @@ export function ClientsView({
       <Container className="pb-16 md:pb-24">
         <ol className="about-timeline">
           {topClients
-            .filter((client) => client.id !== "17-india-collage")
+            .filter(
+              (client) =>
+                client.id !== "17-india-collage" &&
+                client.id !== "03-iraq" &&
+                client.id !== "07-uae" &&
+                client.id !== "06-russia-alexandra",
+            )
             .map((client, index) => {
             const caption = clientCaption(client, locale);
-            const signature = clientSignature(client, locale);
             const { title, paragraphs } = captionParts(caption);
             const sourceFa =
               locale === "en" && !client.caption_en && Boolean(caption);
@@ -127,11 +132,6 @@ export function ClientsView({
                           </p>
                         ))}
                       </div>
-                    ) : null}
-                    {signature ? (
-                      <p className="whitespace-pre-line text-sm leading-relaxed text-ink">
-                        {signature}
-                      </p>
                     ) : null}
                   </div>
                 </div>

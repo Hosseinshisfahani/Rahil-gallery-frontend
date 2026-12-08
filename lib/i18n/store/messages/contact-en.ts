@@ -1,13 +1,13 @@
 /**
  * English contact copy. The address, phone, email, and hours follow the Persian details.
- * Social links and the map pin are examples until the gallery accounts and exact door are supplied.
+ * Social links are examples until the gallery accounts are supplied.
  */
 export const contactPageEn = {
   metaTitle: "Contact Us — Rahil Gallery",
   metaDescription:
     "Rahil Gallery in Isfahan, Naqsh-e Jahan Square, Sheikh Lotfollah Bazaar. Phone, email, and visiting hours.",
   title: "Contact Us",
-  lede: "Visit the gallery, or write to us about a commission.",
+  lede: "Contact us using the details below.",
   addressLabel: "Address",
   address: "Isfahan, Naqsh-e Jahan Square, Sheikh Lotfollah Bazaar, Rahil Gallery",
   phoneLabel: "Phone",
@@ -27,9 +27,8 @@ export const contactPageEn = {
   storefrontAlt: "The Rahil Gallery storefront",
   entranceAlt: "The entrance of Rahil Gallery",
   mapLabel: "Map",
-  mapNote:
-    "This map is an example of the Naqsh-e Jahan area. The exact gallery pin will replace it.",
-  mapTitle: "Example map of Naqsh-e Jahan Square",
+  mapNote: "",
+  mapTitle: "Rahil Gallery on Google Maps",
   mapLink: "Open the map",
   form: {
     title: "Write to the gallery",

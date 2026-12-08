@@ -120,13 +120,7 @@ export const historyPageEn = {
         "Art is the language in which we speak.",
         "And meaning is the spirit of the works we make.",
       ],
-      closing: [
-        "Rahil; every person, a gem",
-        "We come from a heritage of seventy years.",
-        "We move with knowledge and experience.",
-        "We turn meaning into art.",
-        "And we are in search of discovering and making lasting worth.",
-      ],
+      closing: [],
     },
   ],
 } as const;

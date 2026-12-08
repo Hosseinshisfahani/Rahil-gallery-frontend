@@ -633,6 +633,15 @@ html[lang="fa"] .about-quote {
   line-height: 1.7;
 }
 
+.about-image-caption {
+  margin-top: 0.75rem;
+  color: #73737d;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+}
+
 .about-caption-fa,
 .about-caption-fa .about-display {
   font-family: var(--font-vazirmatn), system-ui, sans-serif;
@@ -703,9 +712,28 @@ html[lang="fa"] .about-values li::before {
     0 16px 40px color-mix(in srgb, var(--brand) 7%, transparent);
 }
 
+.about-contact-card dl {
+  display: grid;
+  margin: 0;
+}
+
+.about-contact-card dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  padding-block: 1.5rem;
+}
+
+.about-contact-card dl > div:first-child {
+  padding-top: 0;
+}
+
+.about-contact-card dl > div:last-child {
+  padding-bottom: 0;
+}
+
 .about-contact-card dl > div + div {
-  margin-top: 1.15rem;
-  padding-top: 1.15rem;
   border-top: 1px solid color-mix(in srgb, var(--brand) 8%, var(--border));
 }
 
@@ -719,7 +747,9 @@ html[lang="fa"] .about-values li::before {
 }
 
 .about-contact-card dd {
-  margin-top: 0.35rem;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-size: 1.125rem;
   line-height: 1.75;
@@ -863,10 +893,13 @@ textarea.about-contact-field {
   }
 
   .about-contact-card dl {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    grid-template-rows: repeat(5, minmax(min-content, 1fr));
     height: 100%;
+  }
+
+  .about-contact-card dl > div:first-child,
+  .about-contact-card dl > div:last-child {
+    padding-block: 1.5rem;
   }
 
   /* The rail shortens the column. Shift the title and the blocks under it back onto one center. */

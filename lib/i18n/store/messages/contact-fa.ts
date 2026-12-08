@@ -4,7 +4,7 @@ export const contactPageFa = {
   metaDescription:
     "گالری راحیل در اصفهان، میدان نقش‌جهان، بازار شیخ لطف‌الله. تلفن، ایمیل و ساعت بازدید.",
   title: "تماس با ما",
-  lede: "برای بازدید از گالری، یا برای یک سفارش، از راه‌های زیر با ما در تماس باشید.",
+  lede: "از راه‌های زیر با ما در تماس باشید.",
   addressLabel: "نشانی",
   address: "اصفهان، میدان نقش‌جهان، بازار شیخ لطف‌الله، گالری راحیل",
   phoneLabel: "تلفن",
@@ -15,7 +15,7 @@ export const contactPageFa = {
   hoursLabel: "ساعت کار",
   hours: "۸ صبح تا ۹ شب",
   socialLabel: "شبکه‌های اجتماعی",
-  socialNote: "این پیوندها فعلاً نمونه‌اند و با حساب‌های گالری جایگزین می‌شوند.",
+  socialNote: "",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "WhatsApp", href: "https://wa.me/989162009540" },
@@ -25,8 +25,8 @@ export const contactPageFa = {
   entranceAlt: "ورودی گالری راحیل",
   mapLabel: "نقشه",
   mapNote:
-    "این نقشه نمونه‌ای از محدوده میدان نقش‌جهان است. موقعیت دقیق گالری بعداً جایگزین می‌شود.",
-  mapTitle: "نمونه نقشه میدان نقش‌جهان",
+    "",
+  mapTitle: "موقعیت گالری راحیل روی نقشه گوگل",
   mapLink: "باز کردن نقشه",
   form: {
     title: "پیام به گالری",
@@ -35,8 +35,7 @@ export const contactPageFa = {
     phoneLabel: "تلفن",
     messageLabel: "پیام",
     submit: "ارسال",
-    note: "ارسال پیام هنوز به ایمیل وصل نشده است. این فرم برای دیدن ظاهر صفحه است.",
-    success: "پیام روی همین صفحه ماند. وقتی ارسال وصل شود، همین فرم آن را می‌فرستد.",
+    note: "ارسال پیام ",
     another: "نوشتن پیام دیگر",
     errors: {
       name: "نام را بنویسید.",

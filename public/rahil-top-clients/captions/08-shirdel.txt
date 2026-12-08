@@ -1,6 +1,6 @@
 شناسه: 08-shirdel
-فایل عکس: images/08-shirdel.webp
-فایل ورودی: ChatGPT Image Sep 22, 2026, 11_26_05 PM.png
+فایل عکس: images/Gemini_Generated_Image_nllmw2nllmw2nllm.jpg
+فایل ورودی: Gemini_Generated_Image_nllmw2nllmw2nllm.jpg
 
 متن فارسی زیر عکس:
 حضور آقای شیردل

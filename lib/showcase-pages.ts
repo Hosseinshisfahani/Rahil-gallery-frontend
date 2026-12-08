@@ -17,6 +17,8 @@ type ShowcaseCopy = {
     indexLabel: string;
     groupsLabel: string;
     groupsTitle: string;
+    groupsIntro: string;
+    groupCta: string;
     groups: readonly ShowcaseItem[];
     jewelryLabel: string;
     jewelryTitle: string;
@@ -59,6 +61,8 @@ const fa: ShowcaseCopy = {
     indexLabel: "راهنمای مجموعه",
     groupsLabel: "دسته‌بندی محصولات",
     groupsTitle: "سه جهان، یک زبان مشترک",
+    groupsIntro: "از زیبایی طبیعی گوهر تا هنر ساخت و لذت هدیه‌دادن؛ دنیای خود را در گنجینهٔ راحیل پیدا کنید.",
+    groupCta: "بازدید از این کالکشن",
     groups: [
       {
         title: "گوهرسنگ‌ها",
@@ -70,20 +74,20 @@ const fa: ShowcaseCopy = {
           "گوهرسنگ‌های کمیاب و کلکسیونی",
           "بندهای سنگی",
         ],
-        image: "/landing/silver-turquoise-ring.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_96z9qt96z9qt96z9.jpg",
       },
       {
         title: "زیورآلات ترکیبی با سنگ",
         description:
           "پیوند هنر دست، فلزات ارزشمند و گوهرهایی که برای هر طراحی به‌دقت انتخاب می‌شوند.",
         items: ["طلا و گوهرسنگ‌ها", "نقره و گوهرسنگ‌ها"],
-        image: "/landing/turquoise-gold-pendant.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_8ehxzs8ehxzs8ehx.jpg",
       },
       {
         title: "هدایای ترکیبی با سنگ",
         description:
           "هدایایی شخصی و ماندگار که معنا، زیبایی و طبیعت را در یک اثر جمع می‌کنند.",
-        image: "/landing/turquoise-pearl-earrings-v2.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_bqesrubqesrubqes.jpg",
       },
     ],
     jewelryLabel: "فرم و کاربرد",
@@ -95,7 +99,7 @@ const fa: ShowcaseCopy = {
       "سنجاق سر و حلقهٔ مو",
       "گوشواره و گوش‌بند",
       "گردنبند، مدال و تورک",
-      "زنجیر",
+      "زنجیرها",
       "ست کامل و نیم‌ست",
       "بازوبند",
       "دستبند، بنگل، النگو و مچ‌بند",
@@ -103,16 +107,15 @@ const fa: ShowcaseCopy = {
       "ساعت",
       "کمربند",
       "خلخال و پابند",
-      "انواع زنجیرها",
+      "انواع پرسینگ ها",
       "گل سینه و سنجاق سینه",
-      "دکمهٔ سرآستین",
-      "گیرهٔ کراوات",
+      "  گیرهٔ کراوات و دکمهٔ سرآستین",
+      "دیگر اکسسوری ها",
     ],
     ctaEyebrow: "ساخته‌شده برای شما",
     ctaTitle: "گوهر خود را پیدا کنید",
-    ctaBody:
-      "برای انتخاب سنگ، سفارش طراحی اختصاصی یا دریافت مشاوره با کارشناسان گالری راحیل گفت‌وگو کنید.",
-    ctaLabel: "درخواست مشاوره",
+    ctaBody: "",
+    ctaLabel: "ورود به فروشگاه",
   },
   services: {
     metaTitle: "خدمات — گالری راحیل",
@@ -121,16 +124,16 @@ const fa: ShowcaseCopy = {
     eyebrow: "دانش، هنر، تجارت",
     title: "از شناخت گوهر تا خلق اثر",
     intro:
-      "راحیل در تمام مسیر گوهر همراه شماست؛ از پژوهش و تأمین حرفه‌ای تا طراحی و ساخت اثری که هویت شما را بازتاب می‌دهد.",
+      "تخصص ما، ساخت اثری است که امتداد وجودی شماست.",
     indexLabel: "حوزه‌های تخصص",
-    servicesLabel: "خدمات راحیل",
-    servicesTitle: "پنج مسیر تخصصی، یک استاندارد",
+    servicesLabel: "",
+    servicesTitle: "خدمات ما",
     items: [
       {
         title: "پژوهش و آموزش‌های علمی جواهرشناسی و گوهرسنگ‌ها",
         description:
           "انتقال دانش کاربردی و به‌روز برای شناخت علمی، ارزیابی و انتخاب آگاهانهٔ گوهرسنگ‌ها.",
-        image: "/landing/journal-blue-pendant.webp",
+        image: "/Cervices-Ctg/IMG_20250828_125056_476.jpg",
       },
       {
         title: "خدمات تجاری و بازرگانی حوزهٔ جواهرسنگ‌ها",
@@ -141,42 +144,46 @@ const fa: ShowcaseCopy = {
       {
         title: "تولید و توزیع سنگ‌های قیمتی و نیمه‌قیمتی",
         description:
-          "تأمین و عرضهٔ گزیده‌ای از سنگ‌های طبیعی با تمرکز بر کیفیت، اصالت و قابلیت رهگیری.",
-        image: "/landing/silver-pearl-ring-v3.webp",
+          "تأمین و عرضهٔ گزیده‌ای از سنگ‌های طبیعی با تمرکز بر کیفیت و اصالت.",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_ivkwqoivkwqoivkw.jpg",
       },
       {
         title: "طراحی و ساخت انواع زیورآلات ترکیبی با سنگ",
         description:
-          "تبدیل ایده به زیوری منحصربه‌فرد با تلفیق طراحی معاصر، هنر دست و انتخاب دقیق سنگ.",
-        image: "/landing/gold-blue-stone-ring.webp",
+          "از تبدیل ایده به پدیده ای منحصربه‌فرد و فاخر با هنر دست و انتخاب دقیق سنگ.",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_t7mg54t7mg54t7mg.jpg",
       },
       {
         title: "طراحی و تولید هدایای ترکیبی با سنگ",
         description:
-          "خلق هدایای شخصی یا سازمانی که با ترکیب سنگ، روایت و طراحی اختصاصی ماندگار می‌شوند.",
-        image: "/landing/journal-turquoise-crown.webp",
+          "خلق هدایای شخصی یا سازمانی که با ترکیب سنگ های دکوراتیو.",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_w9ghwrw9ghwrw9gh.jpg",
       },
     ],
-    processLabel: "شیوه همکاری",
-    processTitle: "مسیر روشن از ایده تا نتیجه",
+    processLabel: "شروع همکاری",
+    processTitle: "از ایده تا نتیجه",
     process: [
       {
-        title: "گفت‌وگو و نیازسنجی",
-        body: "هدف، بودجه، زمان و انتظارات شما را با دقت بررسی می‌کنیم.",
+        title: "نیاز و  اولویت سنجی",
+        body: "انتظارات شما را با دقت بررسی می‌کنیم.",
       },
       {
         title: "پیشنهاد تخصصی",
-        body: "بهترین مسیر، متریال و راهکار اجرایی به‌صورت شفاف ارائه می‌شود.",
+        body: "بهترین مسیر و راهکار اجرایی را ارائه می‌کنیم.",
       },
       {
-        title: "اجرا و همراهی",
-        body: "فرایند با کنترل کیفیت و ارتباط مستمر تا تحویل نهایی پیش می‌رود.",
+        title: "اجرا و ساخت ایده",
+        body: "با هم تا گام نهایی پیش می‌رویم.",
+      },
+      {
+        title: "همراهی",
+        body: "تا زیور همراه شماست با شما هستیم",
       },
     ],
-    ctaEyebrow: "آغاز یک همکاری",
+    ctaEyebrow: "",
     ctaTitle: "دربارهٔ پروژه‌تان با ما صحبت کنید",
     ctaBody:
-      "تیم راحیل آماده است تا نیاز پژوهشی، تجاری یا طراحی شما را به یک مسیر اجرایی دقیق تبدیل کند.",
+      "از ایده های شما استقبال میکنیم",
     ctaLabel: "تماس با راحیل",
   },
 };
@@ -193,6 +200,8 @@ const en: ShowcaseCopy = {
     indexLabel: "Collection guide",
     groupsLabel: "Product categories",
     groupsTitle: "Three worlds, one language",
+    groupsIntro: "From the beauty of a natural gemstone to the art of making and giving. Find your world within the Rahil treasury.",
+    groupCta: "View this collection",
     groups: [
       {
         title: "Gemstones",
@@ -204,20 +213,20 @@ const en: ShowcaseCopy = {
           "Rare and collectible gemstones",
           "Stone strands",
         ],
-        image: "/landing/silver-turquoise-ring.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_96z9qt96z9qt96z9.jpg",
       },
       {
         title: "Stone-set jewelry",
         description:
           "The meeting of handcraft, precious metals, and gemstones chosen specifically for each design.",
         items: ["Gold and gemstones", "Silver and gemstones"],
-        image: "/landing/turquoise-gold-pendant.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_8ehxzs8ehxzs8ehx.jpg",
       },
       {
         title: "Stone-composed gifts",
         description:
           "Personal, enduring gifts that bring meaning, beauty, and the natural world into one object.",
-        image: "/landing/turquoise-pearl-earrings-v2.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_bqesrubqesrubqes.jpg",
       },
     ],
     jewelryLabel: "Form & function",
@@ -244,9 +253,8 @@ const en: ShowcaseCopy = {
     ],
     ctaEyebrow: "Made for you",
     ctaTitle: "Find your stone",
-    ctaBody:
-      "Speak with Rahil Gallery’s specialists for stone selection, bespoke commissions, or expert guidance.",
-    ctaLabel: "Request a consultation",
+    ctaBody: "",
+    ctaLabel: "Enter the shop",
   },
   services: {
     metaTitle: "Services — Rahil Gallery",
@@ -264,7 +272,7 @@ const en: ShowcaseCopy = {
         title: "Gemology and gemstone research & education",
         description:
           "Current, practical knowledge for scientific identification, evaluation, and informed gemstone selection.",
-        image: "/landing/journal-blue-pendant.webp",
+        image: "/Cervices-Ctg/IMG_20250828_125056_476.jpg",
       },
       {
         title: "Gemstone trade and commercial services",
@@ -276,19 +284,19 @@ const en: ShowcaseCopy = {
         title: "Precious and semi-precious stone production & distribution",
         description:
           "A considered supply of natural stones with a focus on quality, authenticity, and traceability.",
-        image: "/landing/silver-pearl-ring-v3.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_ivkwqoivkwqoivkw.jpg",
       },
       {
         title: "Design and creation of stone-set jewelry",
         description:
           "Turning ideas into singular jewelry through contemporary design, handcraft, and precise stone selection.",
-        image: "/landing/gold-blue-stone-ring.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_t7mg54t7mg54t7mg.jpg",
       },
       {
         title: "Design and production of stone-composed gifts",
         description:
           "Personal and corporate gifts made memorable through stone, narrative, and commissioned design.",
-        image: "/landing/journal-turquoise-crown.webp",
+        image: "/Cervices-Ctg/Gemini_Generated_Image_w9ghwrw9ghwrw9gh.jpg",
       },
     ],
     processLabel: "How we work",
@@ -305,6 +313,10 @@ const en: ShowcaseCopy = {
       {
         title: "Delivery & care",
         body: "Quality control and close communication continue through final delivery.",
+      },
+      {
+        title: "Ongoing support",
+        body: "We stay with you for as long as your jewelry is.",
       },
     ],
     ctaEyebrow: "Begin a collaboration",

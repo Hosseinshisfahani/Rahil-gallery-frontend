@@ -13,10 +13,10 @@ export const storeMessagesEn = {
     hero: {
       eyebrow: "New season · 2026",
       titleLead: "Forms that",
-      titleAccent: "Endure",
-      body: "Modern jewelry with a retro soul — refined gold, deep blue, and stones chosen by hand in our Isfahan atelier.",
+        titleAccent: "Endure",
+        body: "Rahil, a place for the meeting of human, gem, jewelry, and meaning",
       exploreShop: "Explore shop",
-      designYours: "Design yours",
+      categories: "Categories",
       footnote: "Bespoke · 18K gold · Conflict-free stones",
       imageAlt: "Joséphine Aigrette solitaire — Chaumet reference",
     },
@@ -32,6 +32,11 @@ export const storeMessagesEn = {
       eyebrow: "Collections",
       title: "Curated worlds",
       viewAll: "View all →",
+      titles: {
+        josephine: "Enchanting",
+        beeDeChaumet: "Eye-catching",
+        liens: "Timeless Space",
+      },
       subtitles: {
         josephine: "Tiara rings",
         beeDeChaumet: "Graphic light",
@@ -40,8 +45,20 @@ export const storeMessagesEn = {
     },
     arrivals: {
       eyebrow: "New arrivals",
-      title: "Just from the bench",
-      shopAll: "Shop all",
+      title: "New from the atelier",
+      shopAll: "Explore all pieces",
+      viewPiece: "Discover the piece",
+      availability: {
+        in_stock: "Available in the gallery",
+        made_to_order: "Made to order",
+        out_of_stock: "Unavailable",
+      },
+      materials: {
+        silverTurquoiseRing: "Silver · Turquoise",
+        turquoiseGoldPendant: "Gold · Turquoise",
+        goldBlueStoneRing: "Gold · Blue stone",
+        turquoisePearlEarrings: "Turquoise · Pearl",
+      },
       products: {
         silverTurquoiseRing: "Silver Turquoise Ring",
         turquoiseGoldPendant: "Turquoise Gold Pendant",

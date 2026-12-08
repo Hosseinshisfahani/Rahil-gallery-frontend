@@ -70,7 +70,7 @@
   {
     "id": "04-uk",
     "source": "ChatGPT Image Sep 22, 2026, 11_16_54 PM.png",
-    "image": "images/04-uk.webp",
+    "image": "images/04-uk-clean.webp",
     "title_fa": "مشتری های عزیزمان از کشور انگلیس",
     "body_fa": "",
     "title_en": "Our Valued Clients from the UK",
@@ -83,7 +83,7 @@
     "note": "",
     "width": 1104,
     "height": 1200,
-    "size_bytes": 255374,
+    "size_bytes": 385194,
     "caption_file": "captions/04-uk.txt",
     "caption_fa": "مشتری های عزیزمان از کشور انگلیس",
     "caption_en": "Our Valued Clients from the UK"
@@ -157,8 +157,8 @@
   },
   {
     "id": "08-shirdel",
-    "source": "ChatGPT Image Sep 22, 2026, 11_26_05 PM.png",
-    "image": "images/08-shirdel.webp",
+    "source": "Gemini_Generated_Image_nllmw2nllmw2nllm.jpg",
+    "image": "images/Gemini_Generated_Image_nllmw2nllmw2nllm.jpg",
     "title_fa": "حضور آقای شیردل\nرئیس اتحادیه صنایع دستی",
     "body_fa": "از حضور ارزشمند آقای شیردل، رئیس محترم اتحادیه صنایع دستی در گالری ما صمیمانه سپاسگزاریم.\nاین دیدار، مایه افتخار و دلگرمی برای ما بود.",
     "title_en": "Mr. Shirdel's Visit\nHead of the Handicrafts Union",
@@ -171,9 +171,9 @@
       "HANDICRAFTS\nCULTURE\nTRADITION\nA BRIGHTER TOMORROW"
     ],
     "note": "English caption is a translation of the Persian text.",
-    "width": 1200,
-    "height": 1200,
-    "size_bytes": 153378,
+    "width": 1264,
+    "height": 848,
+    "size_bytes": 802500,
     "caption_file": "captions/08-shirdel.txt",
     "caption_fa": "حضور آقای شیردل\nرئیس اتحادیه صنایع دستی\n\nاز حضور ارزشمند آقای شیردل، رئیس محترم اتحادیه صنایع دستی در گالری ما صمیمانه سپاسگزاریم.\nاین دیدار، مایه افتخار و دلگرمی برای ما بود.",
     "caption_en": "Mr. Shirdel's Visit\nHead of the Handicrafts Union\n\nWe sincerely thank Mr. Shirdel, the esteemed Head of the Handicrafts Union, for his valued visit to our gallery.\nThis visit was a source of honor and encouragement for us."
@@ -356,9 +356,9 @@
     "source": "ChatGPT Image Sep 7, 2026, 04_20_03 PM.png",
     "image": "images/16-india-ambassador.webp",
     "title_fa": "افتخار همکاری با سفیر هند در ایران",
-    "body_fa": "مایه افتخار و سعادت من است که فرصت همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران را داشتم، که از مشتریان ارزشمند ما بودند.\n\nطراحی و ساخت جواهرات سفارشی برای چنین شخصیت برجسته‌ای نه تنها یک افتخار حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده قدرت هنر، صنعت، دست‌ساز و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.\n\nاز اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه سپاسگزارم.",
+    "body_fa": "گالری راحیل افتخار همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران و از مشتریان ارزشمند این مجموعه، را داشته است.\n\nطراحی و ساخت جواهرات سفارشی برای ایشان، برای گالری راحیل نه‌تنها افتخاری حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده نقش هنر، مهارت دست و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.\n\nگالری راحیل از اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه قدردانی می‌کند.",
     "title_en": "Honored to Work with the Ambassador of India to Iran",
-    "body_en": "I am truly honored to have had the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran, who was among our valued clients.\n\nDesigning and crafting bespoke jewelry for such a distinguished diplomat was not only a professional privilege, but also a memorable cultural experience. This collaboration reflects the power of art, craftsmanship, and shared values in building stronger connections between nations.\n\nGrateful for the trust, meaningful conversations, and the lasting friendship.",
+    "body_en": "Rahil Gallery was honored to have the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran and one of the gallery’s valued clients.\n\nFor Rahil Gallery, designing and crafting bespoke jewelry for him was both a professional privilege and a memorable cultural experience. This collaboration reflects the role of art, craftsmanship, and shared values in building stronger connections between nations.\n\nRahil Gallery sincerely appreciates his trust, meaningful conversations, and lasting friendship.",
     "decorative_text": [
       "PEOPLE\nCULTURE\nART\nJEWELRY\nBUSINESS\nFRIENDSHIP",
       "Different Cultures A More Beautiful World",
@@ -368,15 +368,15 @@
       "هنر در جزئیات\nارزش‌های مشترک\nنزدیک‌تر می‌کند\nالهام می‌بخشد\nآینده‌ای روشن‌تر",
       "TIMELESS ART\nSTRONGER NATIONS\nهنر، پلی میان ملت‌ها"
     ],
-    "note": "عبارت نامأنوس «هنر، صنعت، دست‌ساز» مطابق متن روی تصویر منتقل شده است.",
+    "note": "متن معرفی از زبان گالری راحیل بازنویسی شده است.",
     "signature_fa": "محمد مهدی فرحناکیان\nطراح جواهرات | گوهرشناس | مشاور لوکس",
     "signature_en": "MOHAMMAD MAHDI FARAHNAKIAN\nJewelry Designer | Gemologist | Luxury Consultant",
     "width": 1312,
     "height": 1199,
     "size_bytes": 161722,
     "caption_file": "captions/16-india-ambassador.txt",
-    "caption_fa": "افتخار همکاری با سفیر هند در ایران\n\nمایه افتخار و سعادت من است که فرصت همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران را داشتم، که از مشتریان ارزشمند ما بودند.\n\nطراحی و ساخت جواهرات سفارشی برای چنین شخصیت برجسته‌ای نه تنها یک افتخار حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده قدرت هنر، صنعت، دست‌ساز و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.\n\nاز اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه سپاسگزارم.",
-    "caption_en": "Honored to Work with the Ambassador of India to Iran\n\nI am truly honored to have had the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran, who was among our valued clients.\n\nDesigning and crafting bespoke jewelry for such a distinguished diplomat was not only a professional privilege, but also a memorable cultural experience. This collaboration reflects the power of art, craftsmanship, and shared values in building stronger connections between nations.\n\nGrateful for the trust, meaningful conversations, and the lasting friendship."
+    "caption_fa": "افتخار همکاری با سفیر هند در ایران\n\nگالری راحیل افتخار همکاری با جناب آقای گادام دهارمندرا (Gaddam Dharmendra)، سفیر هند در ایران و از مشتریان ارزشمند این مجموعه، را داشته است.\n\nطراحی و ساخت جواهرات سفارشی برای ایشان، برای گالری راحیل نه‌تنها افتخاری حرفه‌ای، بلکه تجربه‌ای ماندگار در زمینه تعامل فرهنگی بود. این همکاری نشان‌دهنده نقش هنر، مهارت دست و ارزش‌های مشترک در ایجاد پیوندهای قوی‌تر میان ملت‌ها است.\n\nگالری راحیل از اعتماد، گفت‌وگوهای ارزشمند و دوستی پایدار ایشان صمیمانه قدردانی می‌کند.",
+    "caption_en": "Honored to Work with the Ambassador of India to Iran\n\nRahil Gallery was honored to have the opportunity to work with H.E. Mr. Gaddam Dharmendra, the Ambassador of India to Iran and one of the gallery’s valued clients.\n\nFor Rahil Gallery, designing and crafting bespoke jewelry for him was both a professional privilege and a memorable cultural experience. This collaboration reflects the role of art, craftsmanship, and shared values in building stronger connections between nations.\n\nRahil Gallery sincerely appreciates his trust, meaningful conversations, and lasting friendship."
   },
   {
     "id": "17-india-collage",

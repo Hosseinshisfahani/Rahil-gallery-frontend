@@ -153,14 +153,6 @@
   color: var(--landing-primary);
 }
 
-.landing footer .ds-wordmark {
-  color: var(--landing-ink);
-  font-family: var(--landing-display);
-  letter-spacing: 0.08em;
-  text-transform: none;
-  font-size: 1.125rem;
-}
-
 .landing .ds-product-title {
   font-family: var(--landing-display);
   font-weight: 600;
@@ -215,7 +207,7 @@ html[lang="fa"] .landing .landing-quote {
   font-synthesis: none;
   line-height: 1.6;
   letter-spacing: 0;
-  text-align: center;
+  text-align: right;
 }
 
 html[lang="fa"] .landing .ds-product-title {
@@ -229,8 +221,7 @@ html[lang="fa"] .landing .ds-product-title {
 html[lang="fa"] .landing .landing-mono,
 html[lang="fa"] .landing .landing-pill,
 html[lang="fa"] .landing .ds-nav-link,
-html[lang="fa"] .landing .ds-wordmark,
-html[lang="fa"] .landing footer h3 {
+html[lang="fa"] .landing .ds-wordmark {
   font-family: var(--font-body-fa), system-ui, sans-serif;
   font-synthesis: none;
   letter-spacing: 0;
@@ -239,8 +230,7 @@ html[lang="fa"] .landing footer h3 {
 
 html[lang="fa"] .landing .ds-nav-link,
 html[lang="fa"] .landing .ds-wordmark,
-html[lang="fa"] .landing .landing-pill,
-html[lang="fa"] .landing footer h3 {
+html[lang="fa"] .landing .landing-pill {
   font-weight: 500;
 }
 
@@ -250,17 +240,73 @@ html[lang="fa"] .landing p:not(.landing-mono) {
   color: #333333;
 }
 
-html[lang="fa"] .landing footer a,
 html[lang="fa"] .landing .journal-card-title {
+  font-family: var(--font-morabba), serif;
   font-weight: 500;
-  font-size: 1rem;
+  letter-spacing: 0;
 }
 
-html[lang="fa"] .landing .journal-card-title {
-  font-family: var(--font-body-fa), system-ui, sans-serif;
+/* Fine gold rules and display type carry the atelier's three story titles. */
+.journal-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.journal-card-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding-block: 1rem 0.25rem;
+  border-top: 1px solid #e8e1d5;
+  color: var(--landing-primary);
+}
+
+.journal-card-heading::before {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--landing-gold-deep);
+  content: "";
+  transition: width 300ms ease;
+}
+
+.landing .journal-card-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--landing-display), system-ui, sans-serif;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
   font-synthesis: none;
-  letter-spacing: 0;
-  line-height: 1.6;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.journal-card-heading:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 5px;
+}
+
+.journal-card-heading:focus-visible::before {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .journal-card-heading:hover::before {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-card-heading::before {
+    transition: none;
+  }
 }
 
 html[lang="fa"] .landing button,
@@ -275,4 +321,210 @@ html[lang="fa"] .landing section:first-of-type .landing-mono {
   font-size: 0.8125rem;
   font-weight: 400;
   color: #666666;
+}
+
+/* An understated showcase, scoped to the landing page's latest pieces. */
+.landing-arrivals {
+  --arrivals-backdrop: #f5f3ef;
+  --arrivals-gold: #82643b;
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+  background: var(--landing-surface);
+  border-top: 1px solid var(--landing-border);
+}
+
+.arrivals-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.landing .landing-arrivals h2.landing-display,
+html[lang="fa"] .landing .landing-arrivals h2.landing-display {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem) !important;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.arrivals-view-all {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid #c8bda9;
+  color: var(--landing-primary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  transition: border-color 180ms ease;
+}
+
+.arrivals-view-all:hover {
+  border-color: var(--landing-primary);
+}
+
+.arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+
+.arrival-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.arrival-media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.1;
+  background: var(--arrivals-backdrop);
+}
+
+.arrival-image {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  transform: translate(var(--piece-x, 0%), var(--piece-y, 0%)) scale(var(--piece-scale, 1));
+  transition: transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Keep the new gemstone images close in visual size despite their different whitespace. */
+.arrival-card[data-product="silverTurquoiseRing"] {
+  --piece-scale: 1.03;
+}
+
+.arrival-card[data-product="turquoiseGoldPendant"] {
+  --piece-scale: 1.35;
+}
+
+.arrival-card[data-product="goldBlueStoneRing"] {
+  --piece-scale: 1.35;
+}
+
+.arrival-card[data-product="turquoisePearlEarrings"] {
+  --piece-scale: 1.5;
+}
+
+.arrival-preview {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--landing-primary);
+  font-size: 0.75rem;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.arrival-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.arrival-status {
+  margin-bottom: 0.15rem;
+  color: var(--landing-muted);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.arrival-status[data-status="made_to_order"] {
+  color: var(--arrivals-gold);
+}
+
+.landing .arrival-title {
+  font-family: var(--font-body-fa), system-ui, sans-serif;
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0;
+  color: var(--landing-ink);
+  transition: color 180ms ease;
+}
+
+html[lang="en"] .landing .arrival-title {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.arrival-materials {
+  color: var(--landing-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.arrival-card:focus-visible,
+.arrivals-view-all:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 5px;
+}
+
+.arrival-card:focus-visible .arrival-preview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .arrival-card:hover .arrival-image {
+    transform: translate(var(--piece-x, 0%), var(--piece-y, 0%)) scale(calc(var(--piece-scale, 1) * 1.035));
+  }
+
+  .arrival-card:hover .arrival-preview {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .arrival-card:hover .arrival-title {
+    color: var(--landing-primary);
+  }
+}
+
+@media (min-width: 640px) {
+  .arrivals-grid {
+    gap: 2.5rem 1.5rem;
+  }
+
+  .arrival-preview {
+    inset-inline: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arrivals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .arrivals-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-image,
+  .arrival-preview,
+  .arrival-title,
+  .arrivals-view-all {
+    transition: none;
+  }
+
+  .arrival-card:hover .arrival-image {
+    transform: translate(var(--piece-x, 0%), var(--piece-y, 0%)) scale(var(--piece-scale, 1));
+  }
 }

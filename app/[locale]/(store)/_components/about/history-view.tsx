@@ -16,12 +16,19 @@ const historyHero = "/landing/internal-collection.png";
 
 /** Temporary chapter pictures — replace with final assets later. */
 const chapterImages = [
-  { src: "/landing/rahil-gallery-front.jpg", fit: "cover" as const },
-  { src: "/landing/journal-blue-pendant.webp", fit: "cover" as const },
+  { src: "/landing/rahil-mirza-reza-portrait.webp", fit: "cover" as const },
+  { src: "/landing/rahil-heritage-book.webp", fit: "cover" as const },
   { src: "/landing/logo.jpg", fit: "contain" as const },
-  { src: "/landing/journal-turquoise-crown.webp", fit: "cover" as const },
+  { src: "/landing/rahil-turquoise-pendant.webp", fit: "cover" as const },
   { src: "/landing/Layer%207.jpg", fit: "cover" as const },
-  { src: "/rahil-top-clients/images/16-india-ambassador.webp", fit: "cover" as const },
+  {
+    src: "/rahil-top-clients/images/16-india-ambassador.webp",
+    fit: "cover" as const,
+    caption: {
+      fa: "افتخار میزبانی از سفیر هندوستان",
+      en: "Honored to host the Ambassador of India",
+    },
+  },
   { src: "/landing/rahil-gallery-hero.jpg", fit: "cover" as const },
 ];
 
@@ -84,23 +91,34 @@ export function HistoryView({
                   {image ? (
                     <figure
                       className={cn(
-                        "about-media about-media-frame relative w-full bg-surface-elevated",
-                        image.fit === "contain" ? "aspect-square" : "aspect-[4/3]",
+                        "w-full",
                         flip && "md:order-2",
                       )}
                     >
-                      <Image
-                        src={image.src}
-                        alt={chapter.imageAlt}
-                        fill
-                        sizes="(min-width: 48rem) 40vw, 100vw"
+                      <div
                         className={cn(
-                          "about-media-image",
-                          image.fit === "contain"
-                            ? "object-contain p-8"
-                            : "object-cover",
+                          "about-media about-media-frame relative w-full bg-surface-elevated",
+                          image.fit === "contain" ? "aspect-square" : "aspect-[4/3]",
                         )}
-                      />
+                      >
+                        <Image
+                          src={image.src}
+                          alt={chapter.imageAlt}
+                          fill
+                          sizes="(min-width: 48rem) 40vw, 100vw"
+                          className={cn(
+                            "about-media-image",
+                            image.fit === "contain"
+                              ? "object-contain p-8"
+                              : "object-cover",
+                          )}
+                        />
+                      </div>
+                      {image.caption ? (
+                        <figcaption className="about-image-caption">
+                          {image.caption[locale]}
+                        </figcaption>
+                      ) : null}
                     </figure>
                   ) : null}
                   <div
