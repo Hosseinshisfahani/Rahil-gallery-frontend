@@ -18,7 +18,7 @@ export const contactPageEn = {
   hoursLabel: "Hours",
   hours: "8 AM – 9 PM",
   socialLabel: "Social",
-  socialNote: "These links are examples until the gallery accounts are added.",
+  socialNote: "",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "WhatsApp", href: "https://wa.me/989162009540" },
@@ -37,8 +37,8 @@ export const contactPageEn = {
     phoneLabel: "Phone",
     messageLabel: "Message",
     submit: "Send",
-    note: "Sending is not connected to email yet. This form is here so you can review the page.",
-    success: "Your message stayed on this page. Once sending is connected, this form will deliver it.",
+    note: "This form cannot send messages yet. Please email the gallery directly.",
+    success: "Your message was not sent. Please contact us by email.",
     another: "Write another message",
     errors: {
       name: "Enter your name.",

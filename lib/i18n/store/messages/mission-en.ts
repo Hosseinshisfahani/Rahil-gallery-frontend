@@ -1,35 +1,31 @@
-/**
- * English mission copy is a translation of the Persian text, for review.
- * The year 1393 is glossed as 2014 for English readers.
- */
 export const missionPageEn = {
   metaTitle: "Mission — Rahil Gallery",
   metaDescription:
-    "Rahil’s vision: every person, a gem. The mission and values of the center for gemology and jewelry making.",
+    "Every person is a gem. Discover the vision, mission, and values of Rahil’s center for gemology and jewelry making.",
   title: "Mission",
   visionLabel: "Vision",
-  vision: "Every person; a gem",
-  imageAlt: "Calligraphy reading: every person is a gem",
+  vision: "Every person is a gem",
+  imageAlt: "Calligraphy reading “Every person is a gem”",
   statementLabel: "Mission statement",
   paragraphs: [
-    "The Rahil center for gemology, gem cutting, and jewelry making began its work in 1393 (2014), to supply, produce, and distribute precious and semi-precious stones of every kind; to produce jewelry, handicrafts, and gifts that combine craft with stone; and to offer related services, including gem cutting and engraving, scientific and specialist services, and commercial services in jewelry.",
-    "Our clients come from many walks of life across the world. They have chosen us for honesty and transparency in conduct and in speech, for the authenticity and quality of what we make and of our services, and for a high level of expertise and experience. By creating a heightened feeling from an appealing and precious combination, we try to add to their satisfaction day by day.",
-    "Our staff are among our most precious assets. With the benefit of teamwork, in a cheerful and orderly workplace, they give their whole effort to realizing the vision of the house. We hold ourselves responsible for passing on a part of the beauty of God’s creation, crystallized in precious and semi-precious stones.",
+    "The Rahil Center for Gemology, Gem Cutting, and Jewelry Making opened in the Iranian year 1393 (2014–15). We source, produce, and distribute precious and semiprecious stones and create jewelry, handicrafts, and gifts incorporating gemstones. We also offer gem cutting and engraving, scientific and technical expertise, and trade services for the jewelry industry.",
+    "Clients from all walks of life around the world choose us for our honesty and openness, the authenticity and quality of our work, and the expertise and experience we bring to our services. By bringing these qualities together, we strive to make every visit more rewarding.",
+    "Our people are among our greatest assets. In a welcoming, well-organized workplace, they work together to bring our vision to life. We feel a responsibility to share the beauty of God’s creation expressed in precious and semiprecious stones.",
   ],
-  valuesLabel: "Statement of values",
+  valuesLabel: "Our values",
   values: [
-    "Our first calling is to offer beauty to the client.",
-    "We are one family, and the philosophy underlying everything we do is teamwork and reliance on shared wisdom.",
-    "Honesty and transparency in speech and conduct are the chief key to our success.",
-    "The interests of every stakeholder rest on securing the interests of the house.",
-    "Trust and respect are a founding principle in the relations among all staff.",
-    "Respect for the client, and a feeling of confidence in the purchase, are what make us worthy.",
-    "A warm welcome, and the client’s satisfaction with the purchase, are our first priority.",
-    "Regard for human dignity is the chief key to developing the people of our house.",
-    "Responsibility, the effort to learn, and innovation are among our marked qualities.",
-    "Making the best use of time, place, and the capacity of the house is one of our distinguishing qualities.",
-    "Personal and organizational order are part of our values.",
+    "Our first calling is to bring beauty to our clients.",
+    "We are a family. Teamwork and collective wisdom guide everything we do.",
+    "Honesty and openness in what we say and do are central to our success.",
+    "Everyone with a stake in Rahil benefits when the gallery thrives.",
+    "Trust and respect guide how we treat one another at work.",
+    "We earn our clients’ trust by treating them with respect and helping them feel confident in their purchases.",
+    "Our first priority is to welcome clients warmly and ensure they are happy with their purchases.",
+    "Respect for human dignity helps every member of our team grow.",
+    "We take responsibility for our work, keep learning, and seek new ways to improve.",
+    "We take pride in making the most of our time, space, and capabilities.",
+    "We value discipline in our individual work and throughout the organization.",
   ],
   closing:
-    "We hope that, relying on our material and non-material capital, and while respecting the values of society and safeguarding the environment, we can take an effective step toward the progress of our beloved Iran.",
+    "We hope to draw on all our resources, tangible and intangible, to contribute to the progress of our beloved Iran while respecting the values of our society and protecting the environment.",
 } as const;

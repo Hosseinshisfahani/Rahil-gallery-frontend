@@ -211,7 +211,7 @@ const en: ShowcaseCopy = {
           "Precious gemstones",
           "Semi-precious gemstones",
           "Rare and collectible gemstones",
-          "Stone strands",
+          "Gemstone bead strands",
         ],
         image: "/Cervices-Ctg/Gemini_Generated_Image_96z9qt96z9qt96z9.jpg",
       },
@@ -223,7 +223,7 @@ const en: ShowcaseCopy = {
         image: "/Cervices-Ctg/Gemini_Generated_Image_8ehxzs8ehxzs8ehx.jpg",
       },
       {
-        title: "Stone-composed gifts",
+        title: "Gifts featuring gemstones",
         description:
           "Personal, enduring gifts that bring meaning, beauty, and the natural world into one object.",
         image: "/Cervices-Ctg/Gemini_Generated_Image_bqesrubqesrubqes.jpg",
@@ -234,7 +234,7 @@ const en: ShowcaseCopy = {
     jewelryIntro:
       "From the finest detail to a statement piece, every form can be reimagined around your stone, metal, and story.",
     jewelryTypes: [
-      "Tiaras and half-tiaras",
+      "Crowns and tiaras",
       "Hair pins and hair rings",
       "Earrings and ear cuffs",
       "Necklaces, pendants, and torcs",
@@ -246,30 +246,30 @@ const en: ShowcaseCopy = {
       "Watches",
       "Belts",
       "Anklets",
-      "Specialty chains",
+      "Body piercing jewelry",
       "Brooches and pins",
-      "Cufflinks",
-      "Tie clips",
+      "Tie clips and cufflinks",
+      "Other accessories",
     ],
     ctaEyebrow: "Made for you",
-    ctaTitle: "Find your stone",
+    ctaTitle: "Find your gem",
     ctaBody: "",
     ctaLabel: "Enter the shop",
   },
   services: {
     metaTitle: "Services — Rahil Gallery",
     metaDescription:
-      "Gemological research, education, trade, gemstone production, jewelry design, and stone-composed gifts.",
-    eyebrow: "Knowledge, craft, commerce",
-    title: "From knowing the gem to creating the piece",
+      "Gemological research, education, trade, gemstone production, jewelry design, and gifts featuring gemstones.",
+    eyebrow: "Knowledge, art, and trade",
+    title: "From understanding a gem to creating a jewel",
     intro:
-      "Rahil accompanies the entire gemstone journey—from research and professional sourcing to the design and making of an object that reflects you.",
+      "We specialize in creating pieces that become an extension of who you are.",
     indexLabel: "Areas of expertise",
-    servicesLabel: "Rahil services",
-    servicesTitle: "Five disciplines, one standard",
+    servicesLabel: "",
+    servicesTitle: "Our services",
     items: [
       {
-        title: "Gemology and gemstone research & education",
+        title: "Research and education in gemology and gemstone science",
         description:
           "Current, practical knowledge for scientific identification, evaluation, and informed gemstone selection.",
         image: "/Cervices-Ctg/IMG_20250828_125056_476.jpg",
@@ -277,52 +277,52 @@ const en: ShowcaseCopy = {
       {
         title: "Gemstone trade and commercial services",
         description:
-          "Specialist support in opportunity discovery, sourcing, market development, and trusted trade relationships.",
+          "We help you identify opportunities, source gemstones, develop markets, and build trusted business relationships.",
         image: "/landing/rahil-gallery-front.jpg",
       },
       {
         title: "Precious and semi-precious stone production & distribution",
         description:
-          "A considered supply of natural stones with a focus on quality, authenticity, and traceability.",
+          "We source and supply selected natural stones with a focus on quality and authenticity.",
         image: "/Cervices-Ctg/Gemini_Generated_Image_ivkwqoivkwqoivkw.jpg",
       },
       {
         title: "Design and creation of stone-set jewelry",
         description:
-          "Turning ideas into singular jewelry through contemporary design, handcraft, and precise stone selection.",
+          "We turn your idea into a one-of-a-kind piece of fine jewelry through skilled craftsmanship and careful gemstone selection.",
         image: "/Cervices-Ctg/Gemini_Generated_Image_t7mg54t7mg54t7mg.jpg",
       },
       {
-        title: "Design and production of stone-composed gifts",
+        title: "Design and production of gifts featuring gemstones",
         description:
-          "Personal and corporate gifts made memorable through stone, narrative, and commissioned design.",
+          "We create personal and corporate gifts incorporating decorative stones.",
         image: "/Cervices-Ctg/Gemini_Generated_Image_w9ghwrw9ghwrw9gh.jpg",
       },
     ],
-    processLabel: "How we work",
-    processTitle: "A clear path from idea to outcome",
+    processLabel: "Getting started",
+    processTitle: "From idea to finished piece",
     process: [
       {
-        title: "Discovery",
-        body: "We carefully map your goal, budget, timeframe, and expectations.",
+        title: "Your needs and priorities",
+        body: "We listen closely to understand your expectations.",
       },
       {
         title: "Expert proposal",
-        body: "The right approach, materials, and delivery plan are presented transparently.",
+        body: "We recommend the best approach and explain how to put it into practice.",
       },
       {
-        title: "Delivery & care",
-        body: "Quality control and close communication continue through final delivery.",
+        title: "Bringing your idea to life",
+        body: "We work with you through every step to completion.",
       },
       {
         title: "Ongoing support",
-        body: "We stay with you for as long as your jewelry is.",
+        body: "We’re here for you for as long as you own your jewelry.",
       },
     ],
-    ctaEyebrow: "Begin a collaboration",
+    ctaEyebrow: "",
     ctaTitle: "Tell us about your project",
     ctaBody:
-      "The Rahil team can turn your research, commercial, or design need into a precise path to delivery.",
+      "We welcome your ideas.",
     ctaLabel: "Contact Rahil",
   },
 };
