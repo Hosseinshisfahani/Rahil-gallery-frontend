@@ -479,7 +479,7 @@ const defaultTaglines: Record<Locale, string> = {
 };
 
 const columnTitles: Record<Locale, { shop: string; brand: string; help: string }> = {
-  en: { shop: "Shop", brand: "Brand", help: "Help" },
+  en: { shop: "The Rahil Treasury", brand: "The World of Rahil", help: "Client Guide" },
   fa: { shop: "گنجینه راحیل", brand: "دنیای راحیل", help: "راهنمای همراهی" },
 };
 
@@ -509,14 +509,14 @@ export function SiteFooter({
           <div className="footer-intro">
             <div>
               <span className="footer-eyebrow">
-                {isFa ? "میراث اصیل، هنر ماندگار" : "A living heritage. An enduring craft."}
+                {isFa ? "میراث اصیل، هنر ماندگار" : "Authentic heritage, enduring artistry"}
               </span>
               <h2 className="footer-statement">
-                {isFa ? "هر انسان، یک گوهر" : "Every person, a gem."}
+                {isFa ? "هر انسان، یک گوهر" : "Every person is a gem"}
               </h2>
             </div>
             <Link href={localePath(locale, "/about/contact")} className="footer-contact-cta">
-              {isFa ? "گفت‌وگو با گالری" : "Start a conversation"}
+              {isFa ? "گفت‌وگو با گالری" : "Talk to the gallery"}
               <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>

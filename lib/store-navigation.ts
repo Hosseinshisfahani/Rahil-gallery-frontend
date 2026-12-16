@@ -11,14 +11,14 @@ export const aboutNavItems: NavItem[] = [
   { href: "/about/history", labelEn: "History", labelFa: "تاریخچه" },
   { href: "/about/founders", labelEn: "Founders", labelFa: "بنیان‌گذاران" },
   { href: "/about/mission", labelEn: "Mission", labelFa: "مأموریت" },
-  { href: "/about/clients", labelEn: "Top Clients", labelFa: "مشتریان برتر" },
+  { href: "/about/clients", labelEn: "Distinguished Clients", labelFa: "مشتریان برتر" },
   { href: "/about/contact", labelEn: "Contact Us", labelFa: "تماس با ما" },
 ];
 
 export const primaryNavItems: NavItem[] = [
   {
     href: "/categories",
-    labelEn: "Products",
+    labelEn: "Product Categories",
     labelFa: "دسته‌بندی محصولات",
   },
   { href: "/services", labelEn: "Services", labelFa: "خدمات" },
@@ -41,7 +41,7 @@ export const footerLinkGroups = {
     { href: "/about/history", labelEn: "History", labelFa: "تاریخچه" },
     { href: "/about/founders", labelEn: "Founders", labelFa: "بنیان‌گذاران" },
     { href: "/about/mission", labelEn: "Mission", labelFa: "مأموریت" },
-    { href: "/about/clients", labelEn: "Top Clients", labelFa: "مشتریان برتر" },
+    { href: "/about/clients", labelEn: "Distinguished Clients", labelFa: "مشتریان برتر" },
     { href: "/about/contact", labelEn: "Contact Us", labelFa: "تماس با ما" },
   ],
   help: [
