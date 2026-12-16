@@ -16,12 +16,11 @@
 این بازدید، موجب دلگرمی فراوان برای تیم ما بود و لحظه‌ای ارزشمند در مسیر تعاملات فرهنگی، هنر و همکاری‌های بین‌المللی به شمار می‌رود.
 
 English caption:
-Honored to Welcome the Mayor of Delhi to Our Booth in India
+The Mayor of Delhi’s Visit to Our Booth in India
 
-We were truly honored to welcome the Honorable Mayor of Delhi at our booth in India.
+We were honored to welcome the Mayor of Delhi to our booth in India.
 
-His visit was a great source of encouragement and a memorable moment for our team.
-It reflects the importance of cultural exchange, art, and international collaboration in building stronger connections between people and nations.
+The visit was a source of encouragement for our team and a meaningful moment in our cultural exchange, art, and international collaboration.
 
 امضای روی پوستر:
 محمد مهدی فرحناکیان
@@ -74,13 +73,12 @@ STRONGER NATIONS
 
 English caption:
 Vladimir Koman
-Hungarian Football Player and Sepahan FC Member
+Player for Hungary’s National Soccer Team and Sepahan FC
 Visited Our Gallery in Isfahan
 
-We were truly honored to welcome Mr. Vladimir Koman, Hungarian football player and member of Sepahan FC, to our gallery in Isfahan.
+We were honored to welcome Mr. Vladimir Koman, a player for Hungary’s national soccer team and Sepahan FC, to our gallery in Isfahan.
 
-His visit was a great source of encouragement and a valuable opportunity to share our passion for Persian art, culture, and fine jewelry with friends from around the world.
-We believe that sports, art, and culture connect people and create a more peaceful and beautiful world.
+His visit offered a valuable opportunity to introduce Iranian art, culture, and authentic jewelry to friends from around the world. It showed how sports, art, and culture can bring people closer together and help create a more beautiful, peaceful world.
 
 امضای روی پوستر:
 محمد مهدی فرحناکیان
@@ -146,7 +144,7 @@ Our Valued Client from Iraq
 مشتری های عزیزمان از کشور انگلیس
 
 English caption:
-Our Valued Clients from the UK
+Our Valued Clients from England
 
 نوشته‌های تزئینی حذف‌شده (جدا از کپشن اصلی):
 ART
@@ -362,6 +360,9 @@ BRIGHTER TOMORROWS
 English caption:
 Our Valued Clients from Pakistan
 
+We are always grateful to welcome our dear friends from Pakistan to our gallery.
+Art, culture, and friendship know no borders.
+
 نوشته‌های تزئینی حذف‌شده (جدا از کپشن اصلی):
 ART
 JEWELRY
@@ -406,6 +407,9 @@ A BRIGHTER TOMORROW
 
 English caption:
 Our Valued Client from China
+
+Art, culture, and friendship know no borders.
+We are grateful for your visit to our gallery.
 
 نوشته‌های تزئینی حذف‌شده (جدا از کپشن اصلی):
 ART

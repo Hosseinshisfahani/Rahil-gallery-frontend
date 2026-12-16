@@ -272,3 +272,16 @@ html[lang="fa"] [data-surface="store"] .text-ltr {
 [data-surface="store"] .ds-product-title:hover {
   color: var(--brand);
 }
+
+@media (max-width: 639px) {
+  .store-header-inner .ds-wordmark {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  html[lang="fa"] .store-header-inner .ds-wordmark {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+}

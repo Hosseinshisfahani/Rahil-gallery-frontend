@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { isStoreLocale, LOCALE_HEADER } from "@/lib/locale";
+import { storeMessagesEn } from "@/lib/i18n/store/messages/en";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -8,8 +9,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Rahil Gallery — Fine Jewelry",
-  description: "Modern craft meets timeless form. Discover rings, necklaces, and bespoke pieces.",
+  title: storeMessagesEn.meta.title,
+  description: storeMessagesEn.meta.description,
 };
 
 export default async function RootLayout({

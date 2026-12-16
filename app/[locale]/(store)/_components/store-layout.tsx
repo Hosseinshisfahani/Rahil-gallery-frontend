@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Gem, MapPin, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronDown, Gem, MapPin, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   footerLinkGroups,
@@ -67,7 +67,7 @@ export function LocaleSwitcher({
         "store-locale-switch text-xs font-medium uppercase tracking-widest text-ink-subtle transition-colors hover:text-ink",
         className,
       )}
-      aria-label={`Switch to ${targetLocale === "fa" ? "Persian" : "English"}`}
+      aria-label={locale === "fa" ? "تغییر به انگلیسی" : "Switch to Persian"}
     >
       {label}
     </Link>
@@ -77,6 +77,7 @@ export function LocaleSwitcher({
 // --- MobileNavDrawer ---
 
 export interface MobileNavDrawerProps {
+  id?: string;
   locale?: Locale;
   open: boolean;
   onClose: () => void;
@@ -85,6 +86,7 @@ export interface MobileNavDrawerProps {
 }
 
 export function MobileNavDrawer({
+  id,
   locale = "en",
   open,
   onClose,
@@ -102,29 +104,37 @@ export function MobileNavDrawer({
       }}
     >
       <SheetContent
+        id={id}
         side={side}
-        closeLabel="Close"
-        className="gap-0 bg-surface p-0 text-ink lg:hidden"
+        dir={locale === "fa" ? "rtl" : "ltr"}
+        aria-describedby={undefined}
+        onCloseAutoFocus={(event) => {
+          if (!id) return;
+          event.preventDefault();
+          document.getElementById(`${id}-trigger`)?.focus();
+        }}
+        closeLabel={locale === "fa" ? "بستن" : "Close"}
+        className="store-mobile-drawer gap-0 overflow-y-auto bg-surface p-0 text-ink lg:hidden"
       >
         <SheetHeader className="border-b border-border px-6 py-5">
           <SheetTitle className="font-display text-base font-normal text-ink">
             {brandName}
           </SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-1 flex-col px-6 py-6" aria-label="Mobile navigation">
-          <ul className="flex flex-col gap-4">
+        <nav className="flex flex-1 flex-col px-6 py-4" aria-label={locale === "fa" ? "پیمایش موبایل" : "Mobile navigation"}>
+          <ul className="flex flex-col gap-2">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={localePath(locale, item.href)}
                   onClick={onClose}
                   aria-current={isNavActive(pathname, locale, item.href) ? "page" : undefined}
-                  className="ds-nav-link text-base text-ink aria-[current=page]:text-[var(--brand,var(--primary))]"
+                  className="inline-flex min-h-11 items-center text-base font-medium text-ink aria-[current=page]:text-[var(--brand,var(--primary))]"
                 >
                   {getLocalizedLabel(item, locale)}
                 </Link>
                 {item.children ? (
-                  <ul className="mt-3 flex flex-col gap-3 ps-4">
+                  <ul className="mt-1 flex flex-col ps-4">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
@@ -133,7 +143,7 @@ export function MobileNavDrawer({
                           aria-current={
                             isNavActive(pathname, locale, child.href) ? "page" : undefined
                           }
-                          className="text-sm text-ink-muted aria-[current=page]:text-[var(--brand,var(--primary))]"
+                          className="inline-flex min-h-11 items-center text-sm text-ink-muted aria-[current=page]:text-[var(--brand,var(--primary))]"
                         >
                           {getLocalizedLabel(child, locale)}
                         </Link>
@@ -144,8 +154,15 @@ export function MobileNavDrawer({
               </li>
             ))}
           </ul>
-          <div className="mt-8 border-t border-border pt-6">
-            <LocaleSwitcher locale={locale} href={switchLocalePath(pathname, locale)} />
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border py-3">
+            <Link
+              href={localePath(locale, "/account")}
+              onClick={onClose}
+              className="inline-flex min-h-11 items-center text-sm text-ink"
+            >
+              {locale === "fa" ? "حساب کاربری" : "Account"}
+            </Link>
+            <LocaleSwitcher locale={locale} href={switchLocalePath(pathname, locale)} className="inline-flex min-h-11 items-center" />
           </div>
         </nav>
       </SheetContent>
@@ -172,20 +189,27 @@ function MenuIcon() {
 export function MobileMenuButton({
   onClick,
   label = "Open menu",
+  expanded = false,
+  controls,
   className,
 }: {
   onClick: () => void;
   label?: string;
+  expanded?: boolean;
+  controls?: string;
   className?: string;
 }) {
   return (
     <button
+      id={controls ? `${controls}-trigger` : undefined}
       type="button"
       onClick={onClick}
       aria-label={label}
-      aria-expanded={false}
+      aria-expanded={expanded}
+      aria-controls={controls}
+      aria-haspopup="dialog"
       className={cn(
-        "inline-flex size-10 items-center justify-center text-ink lg:hidden",
+        "inline-flex size-11 shrink-0 items-center justify-center p-0! text-ink lg:hidden",
         className,
       )}
     >
@@ -258,7 +282,7 @@ function IconLink({
       href={href}
       aria-label={label}
       className={cn(
-        "inline-flex size-10 items-center justify-center text-ink transition-colors hover:text-[var(--brand,var(--primary))]",
+        "inline-flex size-11 shrink-0 items-center justify-center text-ink transition-colors hover:text-[var(--brand,var(--primary))] sm:size-10",
         className,
       )}
     >
@@ -325,8 +349,19 @@ export function SiteHeader({
   classNames,
 }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileNavId = useId();
   const pathname = usePathname();
   const home = brandHref ?? localePath(locale);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen]);
 
   return (
     <>
@@ -340,9 +375,14 @@ export function SiteHeader({
         )}
       >
         <Container className={cn(classNames?.inner)}>
-          <div className="grid h-[var(--header-height)] grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <div className="store-header-inner grid h-[var(--header-height)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4">
             <div className="flex items-center gap-1">
-              <MobileMenuButton onClick={() => setMobileOpen(true)} />
+              <MobileMenuButton
+                onClick={() => setMobileOpen(true)}
+                label={locale === "fa" ? "باز کردن منو" : "Open menu"}
+                expanded={mobileOpen}
+                controls={mobileNavId}
+              />
               <LocaleSwitcher
                 locale={locale}
                 href={switchLocalePath(pathname, locale)}
@@ -367,7 +407,7 @@ export function SiteHeader({
                     "landing-header-nav store-header-nav hidden items-center justify-center gap-6 lg:flex xl:gap-8",
                     classNames?.nav,
                   )}
-                  aria-label="Primary"
+                  aria-label={locale === "fa" ? "پیمایش اصلی" : "Primary"}
                 >
                   {navItems.map((item) =>
                     item.children?.length ? (
@@ -402,19 +442,20 @@ export function SiteHeader({
                 classNames?.actions,
               )}
             >
-              <IconLink href={localePath(locale, "/search")} label="Search">
+              <IconLink href={localePath(locale, "/search")} label={locale === "fa" ? "جستجو" : "Search"}>
                 <SearchIcon />
               </IconLink>
               <IconLink
                 href={localePath(locale, "/about")}
-                label={locale === "fa" ? "درباره ما" : "About us"}
+                label={locale === "fa" ? "درباره ما" : "About Us"}
+                className="hidden sm:inline-flex"
               >
                 <AboutIcon />
               </IconLink>
-              <IconLink href={localePath(locale, "/account")} label="Account">
+              <IconLink href={localePath(locale, "/account")} label={locale === "fa" ? "حساب کاربری" : "Account"} className="hidden sm:inline-flex">
                 <UserIcon />
               </IconLink>
-              <IconLink href={localePath(locale, "/cart")} label="Cart">
+              <IconLink href={localePath(locale, "/cart")} label={locale === "fa" ? "سبد خرید" : "Cart"}>
                 <BagIcon />
               </IconLink>
             </div>
@@ -422,6 +463,7 @@ export function SiteHeader({
         </Container>
       </header>
       <MobileNavDrawer
+        id={mobileNavId}
         locale={locale}
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
@@ -452,12 +494,25 @@ function FooterColumn({
   links: readonly { href: string; labelEn: string; labelFa: string }[];
   locale: Locale;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const linksId = useId();
+
   return (
     <nav className="footer-column" aria-label={title}>
       <h3 className="footer-heading">
-        {title}
+        <span className="footer-desktop-heading">{title}</span>
+        <button
+          type="button"
+          className="footer-toggle"
+          aria-expanded={expanded}
+          aria-controls={linksId}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {title}
+          <ChevronDown aria-hidden="true" />
+        </button>
       </h3>
-      <ul className="footer-links">
+      <ul id={linksId} className="footer-links" data-expanded={expanded}>
         {links.map((link) => (
           <li key={link.href}>
             <Link
@@ -474,12 +529,12 @@ function FooterColumn({
 }
 
 const defaultTaglines: Record<Locale, string> = {
-  en: "Fine jewelry and enduring craft, from our atelier to you.",
+  en: "Fine jewelry and enduring art, from our workshop to you.",
   fa: "جواهرات ظریف و هنر ماندگار، از کارگاه ما تا شما.",
 };
 
 const columnTitles: Record<Locale, { shop: string; brand: string; help: string }> = {
-  en: { shop: "Shop", brand: "Brand", help: "Help" },
+  en: { shop: "The Rahil Treasury", brand: "The World of Rahil", help: "Client Guide" },
   fa: { shop: "گنجینه راحیل", brand: "دنیای راحیل", help: "راهنمای همراهی" },
 };
 
@@ -509,14 +564,14 @@ export function SiteFooter({
           <div className="footer-intro">
             <div>
               <span className="footer-eyebrow">
-                {isFa ? "میراث اصیل، هنر ماندگار" : "A living heritage. An enduring craft."}
+                {isFa ? "میراث اصیل، هنر ماندگار" : "Authentic Heritage, Enduring Art"}
               </span>
               <h2 className="footer-statement">
-                {isFa ? "هر انسان، یک گوهر" : "Every person, a gem."}
+                {isFa ? "هر انسان، یک گوهر" : "Every Person, a Gem"}
               </h2>
             </div>
             <Link href={localePath(locale, "/about/contact")} className="footer-contact-cta">
-              {isFa ? "گفت‌وگو با گالری" : "Start a conversation"}
+              {isFa ? "گفت‌وگو با گالری" : "Talk to the Gallery"}
               <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>

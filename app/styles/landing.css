@@ -144,7 +144,8 @@
 
 .landing .landing-header-overlay .ds-wordmark,
 .landing .landing-header-overlay .ds-nav-link,
-.landing .landing-header-overlay a[aria-label] {
+.landing .landing-header-overlay a[aria-label],
+.landing .landing-header-overlay button {
   color: var(--landing-ink);
 }
 
@@ -323,6 +324,126 @@ html[lang="fa"] .landing section:first-of-type .landing-mono {
   color: #666666;
 }
 
+.landing h1.landing-hero-title,
+html[lang="fa"] .landing h1.landing-hero-title {
+  font-size: clamp(3rem, 4vw, 7.5rem) !important;
+  line-height: 1.2;
+}
+
+.landing .landing-hero-body,
+html[lang="fa"] .landing p.landing-hero-body {
+  font-size: 1.125rem;
+}
+
+.landing-view-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .landing .landing-hero-body,
+  html[lang="fa"] .landing p.landing-hero-body {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .landing h1.landing-hero-title,
+  html[lang="fa"] .landing h1.landing-hero-title {
+    font-size: clamp(2.5rem, 6vw, 3.5rem) !important;
+  }
+
+  .landing .landing-hero-body,
+  html[lang="fa"] .landing p.landing-hero-body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .landing .landing-hero-actions .landing-pill,
+  html[lang="fa"] .landing .landing-hero-actions .landing-pill {
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    text-align: center;
+  }
+
+  html[lang="fa"] .landing .landing-hero-actions .landing-pill {
+    font-size: 0.875rem;
+  }
+
+  html[lang="en"] .landing .landing-hero-actions .landing-pill {
+    padding-inline: 0.625rem;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .landing-hero-copy > .landing-mono:last-child {
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 767px) {
+  .landing .landing-section-heading h2.landing-display,
+  .landing .landing-journal h2.landing-display,
+  html[lang="fa"] .landing .landing-section-heading h2.landing-display,
+  html[lang="fa"] .landing .landing-journal h2.landing-display {
+    font-size: 1.75rem !important;
+    line-height: 1.45;
+  }
+
+  .collection-card {
+    aspect-ratio: 4 / 5;
+    max-height: 17.5rem;
+  }
+
+  .collection-card[data-size="large"] {
+    aspect-ratio: 8 / 5;
+    max-height: 20rem;
+  }
+
+  .landing .collection-card[data-size="large"] h3.landing-display {
+    font-size: 1.75rem;
+  }
+
+  .collection-overlay {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 75%);
+  }
+
+  .landing-journal-grid .journal-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
+    align-items: center;
+  }
+
+  .journal-card-media {
+    aspect-ratio: 1;
+  }
+
+  .journal-card-heading {
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .journal-card-heading::before {
+    inset-inline-end: auto;
+    margin-inline: 0;
+  }
+
+  .landing .journal-card .journal-card-title {
+    font-size: 1.25rem;
+    text-align: start;
+  }
+}
+
+@media (max-width: 359px) {
+  .landing-hero-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* An understated showcase, scoped to the landing page's latest pieces. */
 .landing-arrivals {
   --arrivals-backdrop: #f5f3ef;
@@ -465,6 +586,11 @@ html[lang="en"] .landing .arrival-title {
   line-height: 1.8;
 }
 
+.arrival-status:empty,
+.arrival-materials:empty {
+  display: none;
+}
+
 .arrival-card:focus-visible,
 .arrivals-view-all:focus-visible {
   outline: 2px solid var(--landing-primary);
@@ -517,6 +643,13 @@ html[lang="en"] .landing .arrival-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track,
+  .landing-stagger-1,
+  .landing-stagger-2,
+  .landing-stagger-3 {
+    animation: none;
+  }
+
   .arrival-image,
   .arrival-preview,
   .arrival-title,

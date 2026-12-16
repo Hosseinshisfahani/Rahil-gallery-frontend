@@ -125,6 +125,7 @@ export function PriceRangeDisplay({
 
 export interface RatingStarsProps {
   rating: number;
+  locale?: Locale;
   max?: number;
   count?: number;
   size?: Extract<ComponentSize, "sm" | "md">;
@@ -133,6 +134,7 @@ export interface RatingStarsProps {
 
 export function RatingStars({
   rating,
+  locale = "en",
   max = 5,
   count,
   size = "md",
@@ -146,7 +148,7 @@ export function RatingStars({
       <div
         className="inline-flex gap-0.5"
         role="img"
-        aria-label={`${clamped} out of ${max} stars`}
+        aria-label={locale === "fa" ? `${clamped} از ${max} ستاره` : `${clamped} out of ${max} stars`}
       >
         {Array.from({ length: max }).map((_, i) => {
           const filled = i < Math.floor(clamped);
@@ -261,7 +263,7 @@ export function ProductCard({
         {(rating !== undefined || priceFrom !== undefined) && (
           <div className={cn("flex flex-col gap-1", classNames?.meta)}>
             {rating !== undefined && (
-              <RatingStars rating={rating} count={reviewCount} size="sm" />
+              <RatingStars rating={rating} locale={locale} count={reviewCount} size="sm" />
             )}
             {priceFrom !== undefined && (
               <PriceRangeDisplay

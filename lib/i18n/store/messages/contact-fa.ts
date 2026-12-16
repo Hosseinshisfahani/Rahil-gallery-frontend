@@ -36,6 +36,7 @@ export const contactPageFa = {
     messageLabel: "پیام",
     submit: "ارسال",
     note: "ارسال پیام ",
+    success: "پیام شما ارسال نشده است. لطفاً از طریق تلفن یا ایمیل با گالری تماس بگیرید.",
     another: "نوشتن پیام دیگر",
     errors: {
       name: "نام را بنویسید.",

@@ -1,7 +1,4 @@
-/**
- * English contact copy. The address, phone, email, and hours follow the Persian details.
- * Social links are examples until the gallery accounts are supplied.
- */
+/** Contact page, translated from the Persian contact details. */
 export const contactPageEn = {
   metaTitle: "Contact Us — Rahil Gallery",
   metaDescription:
@@ -9,7 +6,7 @@ export const contactPageEn = {
   title: "Contact Us",
   lede: "Contact us using the details below.",
   addressLabel: "Address",
-  address: "Isfahan, Naqsh-e Jahan Square, Sheikh Lotfollah Bazaar, Rahil Gallery",
+  address: "Rahil Gallery, Sheikh Lotfollah Bazaar, Naqsh-e Jahan Square, Isfahan, Iran",
   phoneLabel: "Phone",
   phone: "0916 200 9540",
   phoneHref: "tel:+989162009540",
@@ -17,8 +14,8 @@ export const contactPageEn = {
   email: "mahdifarahnakian@gmail.com",
   hoursLabel: "Hours",
   hours: "8 AM – 9 PM",
-  socialLabel: "Social",
-  socialNote: "These links are examples until the gallery accounts are added.",
+  socialLabel: "Social media",
+  socialNote: "",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "WhatsApp", href: "https://wa.me/989162009540" },
@@ -37,12 +34,12 @@ export const contactPageEn = {
     phoneLabel: "Phone",
     messageLabel: "Message",
     submit: "Send",
-    note: "Sending is not connected to email yet. This form is here so you can review the page.",
-    success: "Your message stayed on this page. Once sending is connected, this form will deliver it.",
+    note: "Send a message",
+    success: "Your message has not been sent. Please contact the gallery by phone or email.",
     another: "Write another message",
     errors: {
       name: "Enter your name.",
-      email: "Enter a valid email.",
+      email: "Enter a valid email address.",
       message: "Enter a message.",
     },
   },
