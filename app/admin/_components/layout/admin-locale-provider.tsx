@@ -7,10 +7,12 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
   applyAdminLocale,
+  DEFAULT_ADMIN_LOCALE,
   persistAdminLocale,
   readStoredAdminLocale,
   type AdminLocale,
@@ -27,10 +29,17 @@ type AdminLocaleContextValue = {
 
 const AdminLocaleContext = createContext<AdminLocaleContextValue | null>(null);
 
+const subscribeToHydration = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
+
 export function AdminLocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<AdminLocale>(() =>
+  const [preferredLocale, setLocaleState] = useState<AdminLocale>(() =>
     readStoredAdminLocale(),
   );
+  // Match the server's locale for hydration before applying the stored preference.
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrated, serverHydrated);
+  const locale = hydrated ? preferredLocale : DEFAULT_ADMIN_LOCALE;
 
   const setLocale = useCallback((next: AdminLocale) => {
     persistAdminLocale(next);

@@ -12,6 +12,8 @@ export interface ApiRequestOptions extends Omit<RequestInit, "body"> {
   params?: Record<string, string | number | boolean | undefined | null>;
   /** Skip Bearer token (auth endpoints use lib/api/auth) */
   skipAuth?: boolean;
+  /** Disable replay for submissions whose outcome must be reconciled manually. */
+  retryOnUnauthorized?: boolean;
 }
 
 function buildUrl(path: string, params?: ApiRequestOptions["params"]): string {
@@ -68,7 +70,7 @@ export async function apiRequest<T>(
   options: ApiRequestOptions = {},
   retried = false,
 ): Promise<T> {
-  const { body, params, headers, skipAuth, ...init } = options;
+  const { body, params, headers, skipAuth, retryOnUnauthorized = true, ...init } = options;
   const url = buildUrl(path, params);
 
   const response = await fetch(url, {
@@ -82,7 +84,7 @@ export async function apiRequest<T>(
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
-  if (response.status === 401 && !skipAuth && !retried) {
+  if (response.status === 401 && !skipAuth && !retried && retryOnUnauthorized) {
     const refreshed = await refreshAccessToken();
     if (refreshed) {
       return apiRequest<T>(path, options, true);
